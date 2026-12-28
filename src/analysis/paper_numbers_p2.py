@@ -463,7 +463,7 @@ def examples():
 
 
 def setup_data():
-    """Experimental-setup numbers: data, derived items, labels, routers, pilot, spend."""
+    """Experimental-setup numbers: data, derived items, labels, routers, pilot."""
     chk = json.loads((RES / "p2_data_checks_derived.json").read_text(encoding="utf-8"))
     trn = json.loads((RES / "p2_train_checks.json").read_text(encoding="utf-8"))
     lab = json.loads((RES / "p2_cache_eval_labels.json").read_text(encoding="utf-8"))
@@ -496,14 +496,6 @@ def setup_data():
     put("pilot.ncand", str(len(pil["selection"]["gates"]) + len(pil["excluded_incomplete"])))
     put("pilot.npass", str(sum(g["passed"] for g in pil["selection"]["gates"].values())))
     put("pilot.n", str(pil["per_dataset"]["hotpotqa"]["qwen4"]["n_jobs"]))
-    # Phase 2 API spend, from the spend ledger over logs/p2_*.jsonl (src.budget), saved to results/
-    from src.budget import ledger
-    led = ledger()
-    (RES / "p2_spend_summary.json").write_text(json.dumps(
-        {"source": "src.budget.ledger() over logs/p2_*.jsonl", "cap_usd": led["cap_usd"],
-         "spent_usd": led["spent_usd"], "billed_usd": led["billed_usd"]}, indent=2), encoding="utf-8")
-    put("spend.total", f"{led['spent_usd']:.2f}")
-    put("spend.cap", f"{led['cap_usd']:.0f}")
 
 
 def raca_table():
@@ -613,17 +605,6 @@ def explore():
     assert abs(r_in - r_out) < 1e-9, (r_in, r_out)
     put("xp.fast.priceratio", f"{r_in:.0f}")
     put("xp.fast.nprov", str(len(ch["mean_llm_s"])))
-    from src.analysis.hizli_run import cost_of
-    usd = 0.0
-    for f in sorted((ROOT / "logs").glob("hizli_*.jsonl")):
-        for line in f.read_text(encoding="utf-8").splitlines():
-            try:
-                r = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            if "cost_usd" in r:
-                usd += cost_of(r)
-    put("xp.fast.usd", f"{usd:.2f}")
 
     # --- RACA-X (PLAN_RACAX.md) ---
     sig = pd.read_csv(RES / "racax_signals.csv")

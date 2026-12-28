@@ -207,10 +207,6 @@ Ad: `M/H T=süre F saklanan`. M eski, H hızlı Qwen4; F yedek model (L ya da S)
 | eski Qwen4 + cache | +1.1 [-1.9; +4.2] | -0.3 [-4.9; +4.2] | +11.9 [+10.7; +13.0] |
 | hızlı Qwen4 tek başına | +0.3 [-1.3; +2.0] | - | -15.6 [-16.8; -14.4] |
 
-## Harcama
-
-Toplam 1.05 $ (sınır 2 $).
-
 ## Uygulanamayan, yorumlanan ve bilinmesi gerekenler
 
 Uygulanamayan madde yok.

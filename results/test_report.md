@@ -150,7 +150,7 @@ Doğrulayıcı: 13 test çifti (kosinüs ≥ kilitli τ_c), 13 'aynı', 0.0005 $
 
 ## Adım bazlı routing (P1/P2): YALNIZCA VAL
 
-Test kaydı yok; **testte ölçülemedi** (karar 27 (7): test koşusu ≈ 0,43 $, kalan bütçeyi aşıyor, onaysız koşulmadı). Val 90 özgün soru (akış ve cache yok); aynı sorularda C0/C1/C5. GA: soru düzeyinde bootstrap (2000, seed 42), ΔEM eşleştirilmiş. P1/P2 koşuları ana koşulardan farklı zamanda yapıldı; gecikme karşılaştırması API zaman varyansı içerir. HotpotQA P1 = düzeltilmiş yeniden koşu.
+Test kaydı yok; **testte ölçülemedi** (karar 27 (7): test koşusu yapılmadı). Val 90 özgün soru (akış ve cache yok); aynı sorularda C0/C1/C5. GA: soru düzeyinde bootstrap (2000, seed 42), ΔEM eşleştirilmiş. P1/P2 koşuları ana koşulardan farklı zamanda yapıldı; gecikme karşılaştırması API zaman varyansı içerir. HotpotQA P1 = düzeltilmiş yeniden koşu.
 
 | veri seti | konf. | n | EM [GA] | ΔEM vs C0 [GA] | F1 [GA] | maliyet m$/soru [GA] | P95 s [GA] | ort. çağrı | cevapsız | red |
 |---|---|---|---|---|---|---|---|---|---|---|

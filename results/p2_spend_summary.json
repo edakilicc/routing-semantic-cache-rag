@@ -1,6 +1,0 @@
-{
-  "source": "src.budget.ledger() over logs/p2_*.jsonl",
-  "cap_usd": 30.0,
-  "spent_usd": 19.058771619999998,
-  "billed_usd": 18.945496990000002
-}

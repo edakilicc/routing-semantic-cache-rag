@@ -90,6 +90,22 @@ Here $\tau_r$ is the routing threshold (a question goes to the small model if $\
 | 20b pair | gpt-oss-20b | clearly weaker and cheaper than the strong model |
 | Qwen4 pair | Qwen4-35B-A3B | cheaper and not less accurate, but much slower at the locked settings |
 
+### Why these datasets and models
+
+**Datasets**
+- **HotpotQA** (distractor setting) is a standard multi-hop question answering benchmark and is widely used to evaluate tool-using ReAct agents. Each question comes with a fixed set of paragraphs, so a closed corpus can be built and frozen.
+- **MuSiQue** (answerable part) needs two to four hops, so it adds harder questions with longer reasoning chains. Only answerable questions are used because the agent must always return an answer.
+- Validation and test questions come from the official development sets because the gold answers of the official test sets are not public.
+
+**Models**
+- **gpt-oss-120b (strong model)** is an open-weight model available through OpenRouter on Groq with low latency and a fixed reasoning-effort setting. It is the reference (C0) for accuracy and cost.
+- **gpt-oss-20b (first small model)** is from the same family and runs on the same provider with the same prompt and settings, so the pair differs mainly in model size. It is clearly weaker and cheaper than the strong model, which makes routing errors and propagated errors measurable.
+- **Qwen4-35B-A3B (second small model)** is a mixture-of-experts model from another family. It was chosen in a pre-registered pilot, run before the main experiments: 5 candidates (Qwen4-35B-A3B, Mistral-Small-3.2, Gemma-4-26B, Nemotron-3-Nano, Llama-3.1-8B) answered 100 training questions per dataset that do not overlap the validation or test sets. A candidate had to pass fixed gates: no-answer rate ≤ 5%, tool-call success ≥ 90%, cost ≤ 0.7× gpt-oss-120b, EM at most 20 points below gpt-oss-120b, and limits on errors and rejected calls. Three candidates passed, and Qwen4-35B-A3B had the highest pre-defined weighted score (0.750; Mistral 0.658, Llama 0.400; `results/p2_e1_pilot_report.json`). This pair checks whether the findings hold when the small model is not clearly weaker than the strong model.
+
+**Other components**
+- All LLMs are called through an API; nothing is run locally because of limited memory. For the same reason, embeddings use the small `all-MiniLM-L6-v2` model on CPU.
+- The hybrid retriever (BM25 + MiniLM with Reciprocal Rank Fusion) was kept after comparing it with BM25 and dense retrieval alone (`results/retrieval_recall_hotpotqa.csv`).
+
 **Routers.**
 
 | Router | Signal |
@@ -232,7 +248,7 @@ python -m src.analysis.paper_figures_p2 arch2     # Fig. 1 (paper/arch_v2.pdf)
 python -m src.analysis.paper_figures_p2 eval2     # Fig. 2 (paper/eval_v2.pdf)
 ```
 
-Every number in the paper is a `\rv{key}` macro whose value is computed from `results/` and written to `paper/numbers.tex`. Two macros, the total API spend and the cost of the faster Qwen4 runs, are summed from the raw logs. Without `logs/`, `paper_numbers_p2 --check` writes them as 0.00; all other values and tables are reproduced unchanged.
+Every number in the paper is a `\rv{key}` macro whose value is computed from `results/` and written to `paper/numbers.tex`. All values and tables are reproduced from `results/` without the raw logs.
 
 **Experiments that need the raw logs or data** (no API calls):
 
