@@ -1,6 +1,6 @@
 # The Hidden Cost of Reuse: Model Routing and Semantic Caching in Multi-Hop RAG Agents
 
-Esra Eda Kılıç, Department of Computer Engineering, TED University (CMPE490). Supervisor: Ali Berkol.
+Esra Eda Kılıç, Department of Computer Engineering, TED University.
 
 This repository contains the code, result files, figures and LaTeX source of the paper. It studies difficulty-based model routing and semantic caching together in a multi-step ReAct RAG agent on HotpotQA and MuSiQue. It also measures cache error propagation, where a wrong small-model answer is stored and served again, and evaluates Router-Aware Cache Admission (RACA). All configurations are compared by offline replay of logged agent runs.
 
