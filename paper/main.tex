@@ -23,8 +23,7 @@
 \author{\IEEEauthorblockN{Esra Eda K{\i}l{\i}\c{c}}
 \IEEEauthorblockA{\textit{Department of Computer Engineering}\\
 \textit{TED University}, Ankara, T\"urkiye\\
-Supervisor: Ali Berkol\\
-Code and results: \url{https://github.com/edakilicc/routing-semantic-cache-rag}}}
+Supervisor: Ali Berkol}}
 
 \maketitle
 
@@ -237,7 +236,7 @@ We report EM and F1 (official normalization; MuSiQue answers are matched against
 Thresholds are selected on validation only, separately for each configuration, router, dataset and pair: the lowest-cost setting whose EM is at most 2 points below C0. For configurations with a cache we added, before the test set was opened, the requirement of zero false hits on validation, or the fewest false hits within the EM tolerance when zero is not reachable. $\tau_c$ (with the entity/number check on or off) is tuned for C2, $\tau_r$, $\tau_c$ and $\tau_{adm}$ jointly for C3 and C4, and $\tau_{casc}$ for C5. All selection rules, the test protocol and the definitions of the post-hoc analyses were written down and committed before the corresponding results were seen; the selected thresholds were locked in the configuration file and committed to version control before the test set was opened, and the test streams were evaluated once at the locked settings. Analyses defined later are reported separately and labelled post-hoc (Section~\ref{sec:posthoc}).
 
 \subsection{Implementation}
-Python; OpenAI-compatible API through OpenRouter; \texttt{rank\_bm25}, \texttt{sentence-transformers} (CPU), spaCy, scikit-learn, NumPy. The API cost of the main experiments (agent runs, generation and review assistance for derived questions, and the post-hoc verifier) was \rv{spend.total}\,USD; the exploratory runs of Section~\ref{sec:explore} cost \rv{xp.fast.usd}\,USD more.
+Python; OpenAI-compatible API through OpenRouter; \texttt{rank\_bm25}, \texttt{sentence-transformers} (CPU), spaCy, scikit-learn, NumPy. The API cost of the main experiments (agent runs, generation and review assistance for derived questions, and the post-hoc verifier) was \rv{spend.total}\,USD; the exploratory runs of Section~\ref{sec:explore} cost \rv{xp.fast.usd}\,USD more. The source code, evaluation scripts, and instructions for reproducing the results are available at \url{https://github.com/edakilicc/routing-semantic-cache-rag}.
 
 \section{Results}
 \label{sec:results}
