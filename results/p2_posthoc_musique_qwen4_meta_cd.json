@@ -1,0 +1,9 @@
+{
+  "dataset": "musique",
+  "pair": "qwen4",
+  "label": "POST-HOC",
+  "parts": [
+    "c",
+    "d"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+ "seed": 42,
+ "datasets": {
+  "hotpotqa_p2": {
+   "jobs": 3538,
+   "minutes": 5.6,
+   "ids_mismatch": 0,
+   "jobs_without_search": 10,
+   "latency_invalid_60s": 0,
+   "groups": {
+    "p2_cache_eval_hotpotqa_p2|test": {
+     "jobs": 432,
+     "per_search_ms_logged_median": 64.3,
+     "per_search_ms_remeasured_median": 42.09,
+     "paired_diff_median_ms": -21.29
+    },
+    "p2_cache_eval_hotpotqa_p2|test|busy_window": {
+     "jobs": 776,
+     "per_search_ms_logged_median": 206.72,
+     "per_search_ms_remeasured_median": 42.43,
+     "paired_diff_median_ms": -162.24
+    },
+    "p2_cache_eval_hotpotqa_p2|val": {
+     "jobs": 250,
+     "per_search_ms_logged_median": 66.23,
+     "per_search_ms_remeasured_median": 41.17,
+     "paired_diff_median_ms": -20.92
+    },
+    "p2_cache_eval_hotpotqa_p2|val|busy_window": {
+     "jobs": 480,
+     "per_search_ms_logged_median": 202.38,
+     "per_search_ms_remeasured_median": 41.55,
+     "paired_diff_median_ms": -160.16
+    },
+    "p2_main_hotpotqa_p2|test": {
+     "jobs": 1000,
+     "per_search_ms_logged_median": 69.65,
+     "per_search_ms_remeasured_median": 42.27,
+     "paired_diff_median_ms": -26.29
+    },
+    "p2_main_hotpotqa_p2|val": {
+     "jobs": 600,
+     "per_search_ms_logged_median": 67.15,
+     "per_search_ms_remeasured_median": 41.55,
+     "paired_diff_median_ms": -24.69
+    }
+   }
+  },
+  "musique_p2": {
+   "jobs": 3634,
+   "minutes": 8.5,
+   "ids_mismatch": 0,
+   "jobs_without_search": 32,
+   "latency_invalid_60s": 0,
+   "groups": {
+    "p2_cache_eval_musique_p2|test": {
+     "jobs": 1254,
+     "per_search_ms_logged_median": 65.24,
+     "per_search_ms_remeasured_median": 45.97,
+     "paired_diff_median_ms": -18.71
+    },
+    "p2_cache_eval_musique_p2|val": {
+     "jobs": 780,
+     "per_search_ms_logged_median": 65.69,
+     "per_search_ms_remeasured_median": 46.29,
+     "paired_diff_median_ms": -19.8
+    },
+    "p2_main_musique_p2|test": {
+     "jobs": 1000,
+     "per_search_ms_logged_median": 68.72,
+     "per_search_ms_remeasured_median": 46.01,
+     "paired_diff_median_ms": -21.83
+    },
+    "p2_main_musique_p2|val": {
+     "jobs": 600,
+     "per_search_ms_logged_median": 68.47,
+     "per_search_ms_remeasured_median": 45.38,
+     "paired_diff_median_ms": -21.47
+    }
+   }
+  }
+ }
+}

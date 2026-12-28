@@ -1,0 +1,338 @@
+# Central experiment configuration. Values marked (frozen at rag-v1) must not change
+# after the rag-v1 tag without re-running all logged experiments.
+#
+# FROZEN at rag-v1 (15.12.2026, PLAN.md step 2.5; approved by the user):
+#   models (small openai/gpt-oss-20b, strong openai/gpt-oss-120b), generation (temperature 0,
+#   max_tokens 2048, reasoning_effort low), agent (output_format json_text, max_searches 4,
+#   max_llm_calls 6, k 3, obs_max_chars 1500), prompts (PROMPT_VERSION 5fa9854693;
+#   rag-v2: c272d010d0),
+#   retrieval (hybrid BM25 + MiniLM at the pinned revision, rrf_k 60, rrf_depth 100),
+#   provider (openrouter -> Groq only) and the cost definition (Groq list prices).
+# Changing any of these invalidates every run from Day 3 on. Not frozen: dataset size and
+# splits, datasets added later (each with its own corpus), cache/router settings.
+#
+# rag-v2 (15.12.2026, PLAN.md decision 17, user approval): rejection corrections only
+# (open/find -> "no such tool" message with search kept open; answer-only mode only for
+# non-browse names such as "json"; schema-mismatch message). PROMPT_VERSION c272d010d0.
+# Everything else above, and the frozen data below, unchanged. Validated on 60 router_train
+# questions x 2 models: rejected calls 120b 1.6%, 20b 0.0%; llm_error 0; unanswered 0.
+#
+# FROZEN at rag-v1.1 (15.12.2026, user decision): the datasets as well. HotpotQA extended
+# 300 -> 500 (seed 42; existing 300 questions, splits and first 2,988 corpus paragraphs
+# unchanged; new 200 -> router_train 100 / test 100, type-stratified): router_train 220,
+# val 90, test 190; corpus 4,955 paragraphs. MuSiQue-Ans: 300 questions (120/90/90),
+# corpus 4,718 paragraphs. SHA-256 of every data file below (frozen_data); src.run_agent
+# checks them before each run and stops on a mismatch. The corpora do not change again.
+frozen_data:
+  hotpotqa:
+    questions.jsonl: 70cafb419ed250b816c74829cac39c0937453fbb887979312f8e854260d006fb
+    corpus.jsonl: b6e420bd4fd7beddd346e3d69753528487d3283cce23c8dc484f3fd90b8aac8c
+    emb_all-MiniLM-L6-v2.npy: b02e6947d73dbc944d40bc6696303ee16d5308aeaa678a2c83a2b9abdb66eb26
+    emb_all-MiniLM-L6-v2_ids.txt: 1ac129911648335ad64b457e285b79d2d7def1b3e1a759b406d80782c4e76c1c
+    cache_eval.jsonl: b63e40405049badb25e884aaf031da8d581ca22f70cb398c5d66e7f68c73fd97   # step 3.2, decision 22
+  musique:
+    questions.jsonl: 9cc2acb463713b833930300dcaf96ae71d9e2c9762ff579c6e4fa0b80e959a8b
+    corpus.jsonl: 2552a00fa9c8cb54ecfa705402fb0e8d1a977a583f449ed942c0f0eea7baf246
+    emb_all-MiniLM-L6-v2.npy: 363408cdfe8514f64cf2d37bfbff6d06932391c8de2463557f7dbfbf4b67fe58
+    emb_all-MiniLM-L6-v2_ids.txt: 4d9975ee14c5e3e7f777a0da9712840e6651939692c9328a719d5da952c2fb33
+    cache_eval.jsonl: 199b522fa5390c906447b06e178676aea3d086180feb7b360bd35c3d9802a8fe   # step 3.2, decision 22
+  hotpotqa_p2:                         # PLAN.md 6.1, Phase 2 corpus part 0 (val 300 + test 500)
+    questions.jsonl: 6d6f76754c11bebb5cd125a353a368d82c0ca1465fbe862f6cf20375ceb26353
+    corpus.jsonl: 402df96a4a386e8fe0c914c56649b0ca5b779e7a552301568def442effa36aa0
+    emb_all-MiniLM-L6-v2.npy: a090271bbcf81b34443adc93c901d91994b8242de29ff5ed20caa2565859ee54
+    emb_all-MiniLM-L6-v2_ids.txt: e72d3254560a48efd474793de083b0258ae9dbae6a1e8eef68aa63fdcfe89096
+    cache_eval.jsonl: 8505dfe4e9dbc99af56ebcba03e8b3ba7dc15908eb6549902fa0df8e8786c326   # Phase 2 derived items (main + extra review)
+  musique_p2:                         # PLAN.md 6.1, Phase 2 corpus part 0 (val 300 + test 500)
+    questions.jsonl: 74c5618fbe766b7259e33796ef969d80ffb6990c01277568a5b7948e9a7620b4
+    corpus.jsonl: ab698d1150cdb917e1d9f7615381b242505e33916b8c6e5a9e0a18ce329a63d0
+    emb_all-MiniLM-L6-v2.npy: caeac5930dc3fe2aefe56d2081a97999caec9a62e32d1006f4798bd8beb1afe1
+    emb_all-MiniLM-L6-v2_ids.txt: 439ec2545c04b607978275bb633a5e593780b3b9aeef3603f2deae7405ba7542
+    cache_eval.jsonl: fd94d1ec5bfaf9703d816a5b16af45b338f5f93837296ea697e0c1319dc831cd   # Phase 2 derived items (main + extra review)
+
+  hotpotqa_p2t1:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 1
+    questions.jsonl: 23c5daa303a83e1e20b693d4cc2708f8483f06a579185d745fbccbba7bba4c95
+    corpus.jsonl: d710d514ba71d2acd729c293c00cfa6ce06f5ecc97d8c41e280624a4a8bfdc37
+    emb_all-MiniLM-L6-v2.npy: 994dfd518efcb5e1cd9f14b99b01feed3c7c2f686721ce75039c2f4937d370f2
+    emb_all-MiniLM-L6-v2_ids.txt: 880380355c3764916e472cf742428cc3359016277f061c00ac0b009aa274e153
+  hotpotqa_p2t2:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 2
+    questions.jsonl: 5836b193d01487beb15194a7ac6fa6cc7cc73f4cfb60dae9c7b8bb81c36963eb
+    corpus.jsonl: 58d1eb134ff781649f54ac3e5401bee3629c595164c0238dac32e5c2bf0f0390
+    emb_all-MiniLM-L6-v2.npy: 5b4c59c422372cb52905602a3f34b8259737f894e1fd0ed2dd264e683810c196
+    emb_all-MiniLM-L6-v2_ids.txt: 4d10c6bbc1caa63156884ce34b8aa216eefa4fc8be3c05ff496c570c58d17822
+  hotpotqa_p2t3:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 3
+    questions.jsonl: 176ff60e9b9584f6d2904d4f258bc42114604914db1a4d6628c4796618f3d3af
+    corpus.jsonl: 793e7292641a97536702b500a3a417e6999d5b48e9cdd41b0bea478cbe0ea147
+    emb_all-MiniLM-L6-v2.npy: dc185877a640d5661484ea1587ed9a763ecfaa8fdf418f248ece4291054d411e
+    emb_all-MiniLM-L6-v2_ids.txt: 798ed58c95746eb08695666dc277181229b7f72c93da378a287851bf0f38f26f
+  hotpotqa_p2t4:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 4
+    questions.jsonl: 3c4473440ea4ce7fba2012238b6d0a56162fbe17816b7c0a2e771cfb8cdbdb94
+    corpus.jsonl: 256d09e241b5b193f2f3a427bb780b79019b4f089193c8029b8a0985df92eed6
+    emb_all-MiniLM-L6-v2.npy: 6b0ae40f4781d5e1c2af64648233890e004ec56276c71f38fd08eaabd4ff29ba
+    emb_all-MiniLM-L6-v2_ids.txt: c494bf3c8ae728853cb8bc63f76582d7704d42c41339baf896b93ac37c8424c1
+  hotpotqa_p2t5:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 5
+    questions.jsonl: 3ce2cef8ae2b21f07d85a40e0085a40f3294d38cfb875b43180d08714aa5fa86
+    corpus.jsonl: c2550efd536a22afd6468fdafa914c534699e778b91216385d499e5bd2b7426d
+    emb_all-MiniLM-L6-v2.npy: 513292418a73196632d4df56553e9f4874712ec6b0fea8769d6c2e29432508cf
+    emb_all-MiniLM-L6-v2_ids.txt: 1a20ca4e7b9946e12158e11f9c780926657611f699ddd62b23e54dacfe4d9626
+  hotpotqa_p2t6:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 6
+    questions.jsonl: 60b9a07a6fff13b7c0890bf6ba065aa80697dcff3b68423c28c1adb86f429d70
+    corpus.jsonl: ac4f549045de488827e16d97c478bfb87e3c849d4607e3d95cfc5d6b6fbe646a
+    emb_all-MiniLM-L6-v2.npy: 252de2a6945ea0ed2aba4a1c1fa737e9bf9b4087fdd21c0603f8e931ebed82e2
+    emb_all-MiniLM-L6-v2_ids.txt: 77febb1e96ed3a9e30a5930399e118cbbcc83d2eb338db7b47a937989f160924
+  musique_p2t1:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 1
+    questions.jsonl: e74fcb4b789fe82306368b6eed0a839dc9971bc03356e553845b8936186d0dfb
+    corpus.jsonl: fa2b2e1940ad5149da4750092adc7e33414e94f5d0f8bf44fcf5c18a5883245d
+    emb_all-MiniLM-L6-v2.npy: 4bc8e6789859afac72d4f16ecb69644ba34326e8ea0dade01ce08c923a44e6b5
+    emb_all-MiniLM-L6-v2_ids.txt: cfd5f9cb3396ceaa9e77320b5087a4071b2944858b7b713f371a3072107b2bcc
+  musique_p2t2:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 2
+    questions.jsonl: 4baad9962ed0ac4b8bdb694a8659f6f3b34360f28a7092fd4307c5ac31cd8404
+    corpus.jsonl: 7b4db0a3288098b14267eea43e47a291bf8726bdac3b6daaeb648b73ebb97aa1
+    emb_all-MiniLM-L6-v2.npy: da4845ac23ba4accce33d34200a17dd2432c99f982457815f1f800049711396a
+    emb_all-MiniLM-L6-v2_ids.txt: d9e13354e10be8575d0c464ce56913cbd153f450f2ec2c92020aa026dad5689f
+  musique_p2t3:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 3
+    questions.jsonl: 256721250d76a6bb2b34f5c8b7923eb1a34d20fd2f24f564a14cda0849a4b34c
+    corpus.jsonl: 9d7c3ceff62a069a18bdc2a09fba112b7e0b0fa100a55f79f1940bb9cbca0af8
+    emb_all-MiniLM-L6-v2.npy: 9fca0472aa24ca69d5babe2ebbb81323905e2c4cba4a2224f9c269fb773c09c6
+    emb_all-MiniLM-L6-v2_ids.txt: 90751eeb8de31801c1fdd1a9b5e1423a7a842352b5c5a226515176ba822d44b9
+  musique_p2t4:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 4
+    questions.jsonl: c14ff28765791a4e2793b099ec7a5939bf238a7dd49e7563eb8767acceeaa9ae
+    corpus.jsonl: ed2e67e99493946637b2c53c20feb9fe3928b0acb5cf9f25edc4fbf13d0849d8
+    emb_all-MiniLM-L6-v2.npy: e36979a874765f71e835959a2399cbfb5a6029302b876c5ea6c3af1854e0d89d
+    emb_all-MiniLM-L6-v2_ids.txt: b2cec5262d22e4c9d917c884be1f83c8c221ca0a7f085f13e29ed957b910d428
+  musique_p2t5:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 5
+    questions.jsonl: 5756f9c1afaefaa7e83b90e27484b8d017786647b5b7efd09af1377405401d86
+    corpus.jsonl: 6adf758d3fe349c394be059ea7241e7c3ce32f28484c76ecf462591a12049806
+    emb_all-MiniLM-L6-v2.npy: 2e3455e185753555482e38853e513a66375b34f3dacea03dbd28df757f4e4603
+    emb_all-MiniLM-L6-v2_ids.txt: 5b484ce09267a1ed8fb9cdd898b3bc6cdc56436694978e31a515d00d6f24ab09
+  musique_p2t6:                        # PLAN.md 6.2 A2, Phase 2 train corpus part 6
+    questions.jsonl: a0771d2e034210397f74fae767c961811b0b73d59dcdf4b2a18e710cd6154687
+    corpus.jsonl: 63d3eb6a29f20a4e906d54186d0aaa9b1e517a2f96507907b95565bf9a80258d
+    emb_all-MiniLM-L6-v2.npy: 1465e90f3a13749c20557cc1e96ec9ee4da86d17be0c5caf3a8dcf97a5d181c8
+    emb_all-MiniLM-L6-v2_ids.txt: b548dafdd71b7bed662f0adb0c320c5ba72ed8cbe75e8d91da7ea24f3fde8d61
+# PLAN.md 6.3 E1 pilot candidates (Phase 2). Each is pinned to ONE OpenRouter endpoint
+# (provider.order = only = [endpoint_tag], allow_fallbacks false). Prices = that endpoint's
+# OpenRouter list price, USD / 1M tokens (snapshot results/p2_openrouter_candidates_20261216.json;
+# re-verified before the pilot, see results/p2_e1_verification.json). cached_input null = the
+# endpoint gives no cache-read price -> full input price. reasoning false = {"reasoning"} is
+# not sent. Used only for these model ids; 20b/120b requests are unchanged.
+e1_candidates:
+  qwen/qwen4-35b-a3b:
+    {short: qwen4, endpoint_tag: alibaba, provider_name: Alibaba, reasoning: true,
+     prices: {input: 0.06, cached_input: 0.003, output: 0.36}}
+  mistralai/mistral-small-3.2-24b-instruct:
+    {short: mistral, endpoint_tag: deepinfra/fp8, provider_name: DeepInfra, reasoning: false,
+     prices: {input: 0.075, cached_input: null, output: 0.20}}
+  google/gemma-4-26b-a4b-it:
+    {short: gemma4, endpoint_tag: deepinfra/fp8, provider_name: DeepInfra, reasoning: true,
+     prices: {input: 0.07, cached_input: null, output: 0.34}}
+  nvidia/nemotron-3-nano-30b-a3b:
+    {short: nemotron, endpoint_tag: nebius/fp8, provider_name: Nebius, reasoning: true,
+     prices: {input: 0.06, cached_input: 0.012, output: 0.24}}
+  meta-llama/llama-3.1-8b-instruct:
+    {short: llama31, endpoint_tag: groq, provider_name: Groq, reasoning: false,
+     prices: {input: 0.05, cached_input: 0.025, output: 0.08}}
+
+seed: 42
+
+provider: openrouter             # groq | openrouter; switched 15.12.2026 (PLAN.md decision 13)
+
+providers:
+  groq:
+    base_url: https://api.groq.com/openai/v1
+    key_env: GROQ_API_KEY        # read from .env, never hard-coded
+    reasoning_param: reasoning_effort      # top-level reasoning_effort
+    extra_body: {}
+    prices_key: groq
+  openrouter:                    # verified 15.12.2026 (src/analysis/validate_openrouter.py)
+    base_url: https://openrouter.ai/api/v1
+    key_env: OPENROUTER_API_KEY
+    reasoning_param: reasoning_object      # sent as {"reasoning": {"effort": ...}}
+    extra_body:
+      provider:                  # pin the upstream provider; no silent fallback to others
+        only: [groq]
+        allow_fallbacks: false
+      usage: {include: true}     # ask OpenRouter to report the billed cost
+    prices_key: groq             # cost metric always uses Groq list prices (see `prices`)
+
+api:
+  timeout_s: 60                  # a single call takes a few seconds; a hung request is retried
+  max_retries: 6                 # retries on 429 / 5xx / connection errors
+  backoff_base_s: 2.0            # exponential backoff when no retry-after header
+  backoff_max_s: 60.0
+
+models:                          # (frozen at rag-v1)
+  small: openai/gpt-oss-20b
+  strong: openai/gpt-oss-120b
+
+generation:                      # identical for every LLM call (frozen at rag-v1)
+  temperature: 0
+  max_tokens: 2048
+  reasoning_effort: low
+
+# COST DEFINITION (PLAN.md, decided 15.12.2026): the main cost metric is
+#   (input - cached_input) * input + cached_input * cached_input + output * output
+# with GROQ LIST PRICES, whatever provider served the call (providers.*.prices_key: groq).
+# The cost OpenRouter reports (usage.cost) is logged separately as a check only.
+# USD per 1M tokens. Reasoning tokens are billed at the output price and are already
+# included in completion_tokens (our output_tokens); they are not added again.
+prices:
+  groq:
+    checked_on: "2026-12-15"
+    source: >-
+      Groq model pages console.groq.com/docs/model/openai/gpt-oss-120b and .../gpt-oss-20b
+      (input/output checked 14.12.2026, cached input 15.12.2026); prompt caching:
+      console.groq.com/docs/prompt-caching ("50% discount for cached input tokens").
+      Also matches the Groq endpoint on OpenRouter (input/output, 15.12.2026).
+    openai/gpt-oss-20b:  {input: 0.17, cached_input: 0.09, output: 0.36}
+    openai/gpt-oss-120b: {input: 0.33, cached_input: 0.17, output: 0.71}
+
+agent:                           # (frozen at rag-v1)
+  max_searches: 4
+  k: 3
+  max_llm_calls: 6               # 4 searches + final answer + 1 spare for a format error
+  obs_max_chars: 1500            # per retrieved paragraph shown to the model
+  output_format: json_text     # finish_tool (A) | json_text (B); see PLAN.md step 2.4c
+
+retrieval:                       # (frozen at rag-v1)
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  embedding_revision: 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+  bm25: {k1: 1.5, b: 0.75}       # rank_bm25 BM25Okapi defaults
+  rrf_k: 60                      # Cormack et al. 2009
+  rrf_depth: 100                 # candidates taken from each ranking before fusion
+
+paths:
+  data: data
+  logs: logs
+  results: results
+  figures: figures
+
+# Step 4.1 routers and tau_r for routing-only (C1), chosen on VAL only (15.12.2026).
+# ACTIVE = router v2 (PLAN.md decision 20: single pre-registered improvement round, selected
+# by 5-fold CV AUC on router_train, Platt-calibrated, one look at val). FINAL: no further
+# router changes. v1 (decision 19, embedding only) kept for comparison only. tau_r for the
+# combined configurations (C3/C4) is chosen jointly later (PLAN.md 5.1), also on val.
+routing:
+  label: small model EM == 1
+  rule: lowest cost with EM >= strong-only EM - 2 points on val; ties higher EM, higher tau
+  hotpotqa:
+    router: results/routers/router_hotpotqa_v2.pkl
+    variant: A        # A = 9 features, no embedding
+    C: 0.01
+    tau_r_c1: 0.5119584744791079
+    v1_reference:
+      router: results/routers/router_hotpotqa.pkl
+      C: 0.01
+      tau_r_c1: 0.5199522376060486
+      length_router_tau_c1: -4.0
+  musique:
+    router: results/routers/router_musique_v2.pkl
+    variant: A        # A = 9 features, no embedding
+    C: 0.01
+    tau_r_c1: 0.14040352009850135
+    v1_reference:
+      router: results/routers/router_musique.pkl
+      C: 0.1
+      tau_r_c1: 0.2469925433397293
+      length_router_tau_c1: -7.0
+
+thresholds:                      # PLAN.md decisions 24-25, val only (16.12.2026)
+  hotpotqa:
+    status: LOCKED             # decision 25 rule met by every configuration
+    C1: {tau_r: 0.5119584744791079, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+    C2: {tau_r: null, tau_c: 0.89, entity_check: False, tau_adm: null, tau_casc: null}
+    C3: {tau_r: 0.5077146047763296, tau_c: 0.89, entity_check: False, tau_adm: null, tau_casc: null}
+    C4: {tau_r: 0.5077146047763296, tau_c: 0.89, entity_check: False, tau_adm: 0.5077146047763296, tau_casc: null}
+    C5: {tau_r: null, tau_c: null, entity_check: null, tau_adm: null, tau_casc: 0.6223987210673345}
+    C4_strong_admission: {tau_r: 0.5248561585079755, tau_c: 0.89, entity_check: False, tau_adm: .inf, tau_casc: null}
+  musique:
+    status: LOCKED             # C2-C4: decision 25 addendum (fewest false hits within the EM tolerance)
+    C1: {tau_r: 0.14040352009850135, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+    C2: {tau_r: null, tau_c: 0.97, entity_check: True, tau_adm: null, tau_casc: null}
+    C3: {tau_r: 0.13776383865532676, tau_c: 0.97, entity_check: True, tau_adm: null, tau_casc: null}
+    C4: {tau_r: 0.13776383865532676, tau_c: 0.97, entity_check: True, tau_adm: 0.14040352009850135, tau_casc: null}
+    C5: {tau_r: null, tau_c: null, entity_check: null, tau_adm: null, tau_casc: 0.11042062803082547}
+    C4_strong_admission: {tau_r: 0.1681929679952347, tau_c: 0.97, entity_check: True, tau_adm: .inf, tau_casc: null}
+
+budget:                          # PLAN.md 6.0 (Phase 2), separate from Phase 1 spend
+  phase2_usd: 30
+  phase2_log_glob: "p2_*.jsonl"
+
+thresholds_p2:                   # Phase 2 A1, val only; LOCKED 18.12.2026 (user approval, decisions 24/25 + addendum, before test)
+  hotpotqa:
+    20b:
+      status: LOCKED
+      C1_R1: {router: R1, tau_r: 0.5053108331494057, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R2: {router: R2, tau_r: 0.5476252516263814, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R3: {router: R3, tau_r: 0.5, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C2: {router: null, tau_r: null, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R1: {router: R1, tau_r: 0.5257221497277017, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R2: {router: R2, tau_r: 0.5414772791904585, tau_c: 0.99, entity_check: False, tau_adm: null, tau_casc: null}
+      C3_R3: {router: R3, tau_r: 0.64, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C4_R1: {router: R1, tau_r: 0.5257221497277017, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_R2: {router: R2, tau_r: 0.5414772791904585, tau_c: 0.99, entity_check: False, tau_adm: .inf, tau_casc: null}
+      C4_R3: {router: R3, tau_r: 0.64, tau_c: 0.99, entity_check: True, tau_adm: 0.64, tau_casc: null}
+      C4_strong_admission_R1: {router: R1, tau_r: 0.5257221497277017, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R2: {router: R2, tau_r: 0.5414772791904585, tau_c: 0.99, entity_check: False, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R3: {router: R3, tau_r: 0.64, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C5: {router: R1, tau_r: null, tau_c: null, entity_check: null, tau_adm: null, tau_casc: 0.42476074762924715}
+      tau_adm_grid_R1: [0.5257221497277017, 0.5303, 0.5365, 0.5399, 0.5473, 0.5706, 0.6093, 0.6249, 0.6451, 0.6623, .inf]
+      tau_adm_grid_R2: [0.5414772791904585, 0.5505, 0.556, 0.561, 0.5672, 0.5777, 0.5834, 0.5916, 0.6, 0.6088, .inf]
+      tau_adm_grid_R3: [0.64, 0.66, 0.68, 0.72, 0.74, 0.76, .inf]
+    qwen4:
+      status: LOCKED
+      C1_R1: {router: R1, tau_r: 0.5426992009677973, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R2: {router: R2, tau_r: 0.30867681782495116, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R3: {router: R3, tau_r: 0.44, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C2: {router: null, tau_r: null, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R1: {router: R1, tau_r: 0.5426992009677973, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R2: {router: R2, tau_r: 0.30867681782495116, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R3: {router: R3, tau_r: 0.44, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C4_R1: {router: R1, tau_r: 0.5426992009677973, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_R2: {router: R2, tau_r: 0.30867681782495116, tau_c: 0.99, entity_check: False, tau_adm: .inf, tau_casc: null}
+      C4_R3: {router: R3, tau_r: 0.44, tau_c: 0.98, entity_check: True, tau_adm: 0.75, tau_casc: null}
+      C4_strong_admission_R1: {router: R1, tau_r: 0.5426992009677973, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R2: {router: R2, tau_r: 0.30867681782495116, tau_c: 0.99, entity_check: False, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R3: {router: R3, tau_r: 0.44, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C5: {router: R1, tau_r: null, tau_c: null, entity_check: null, tau_adm: null, tau_casc: 0.1301921586305681}
+      tau_adm_grid_R1: [0.5426992009677973, 0.584, 0.5958, 0.6048, 0.6108, 0.6172, 0.627, 0.6409, 0.6698, 0.6982, .inf]
+      tau_adm_grid_R2: [0.30867681782495116, 0.5895, 0.6051, 0.6153, 0.6229, 0.6284, 0.6356, 0.6424, 0.6527, 0.6698, .inf]
+      tau_adm_grid_R3: [0.44, 0.53, 0.57, 0.59, 0.62, 0.635, 0.66, 0.69, 0.712, 0.75, .inf]
+  musique:
+    20b:
+      status: LOCKED
+      C1_R1: {router: R1, tau_r: 0.40482856507876336, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R2: {router: R2, tau_r: 0.4331756000725873, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R3: {router: R3, tau_r: 0.4, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C2: {router: null, tau_r: null, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R1: {router: R1, tau_r: 0.3834893706420007, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R2: {router: R2, tau_r: 0.4331756000725873, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R3: {router: R3, tau_r: 0.6, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C4_R1: {router: R1, tau_r: 0.3834893706420007, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_R2: {router: R2, tau_r: 0.4331756000725873, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_R3: {router: R3, tau_r: 0.6, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R1: {router: R1, tau_r: 0.3834893706420007, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R2: {router: R2, tau_r: 0.4331756000725873, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R3: {router: R3, tau_r: 0.6, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C5: {router: R1, tau_r: null, tau_c: null, entity_check: null, tau_adm: null, tau_casc: 0.2923950505632224}
+      tau_adm_grid_R1: [0.3834893706420007, 0.3922, 0.4027, 0.4064, 0.4117, 0.4228, 0.4288, 0.44, 0.4618, 0.4843, .inf]
+      tau_adm_grid_R2: [0.4331756000725873, 0.4356, 0.44, 0.4451, 0.447, 0.453, 0.4588, 0.4744, 0.4879, 0.5077, .inf]
+      tau_adm_grid_R3: [0.6, 0.8, .inf]
+    qwen4:
+      status: LOCKED
+      C1_R1: {router: R1, tau_r: 0.3032017034154463, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R2: {router: R2, tau_r: 0.05697719614105495, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C1_R3: {router: R3, tau_r: 0.0, tau_c: null, entity_check: null, tau_adm: null, tau_casc: null}
+      C2: {router: null, tau_r: null, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R1: {router: R1, tau_r: 0.3032017034154463, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R2: {router: R2, tau_r: 0.05697719614105494, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C3_R3: {router: R3, tau_r: 0.0, tau_c: 0.99, entity_check: True, tau_adm: null, tau_casc: null}
+      C4_R1: {router: R1, tau_r: 0.3032017034154463, tau_c: 0.97, entity_check: False, tau_adm: 0.5711112326499268, tau_casc: null}
+      C4_R2: {router: R2, tau_r: 0.05697719614105494, tau_c: 0.93, entity_check: False, tau_adm: 0.5700690032247498, tau_casc: null}
+      C4_R3: {router: R3, tau_r: 0.0, tau_c: 0.84, entity_check: True, tau_adm: 1.0, tau_casc: null}
+      C4_strong_admission_R1: {router: R1, tau_r: 0.3032017034154463, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R2: {router: R2, tau_r: 0.05697719614105494, tau_c: 0.99, entity_check: True, tau_adm: .inf, tau_casc: null}
+      C4_strong_admission_R3: {router: R3, tau_r: 0.0, tau_c: 0.99, entity_check: False, tau_adm: .inf, tau_casc: null}
+      C5: {router: R1, tau_r: null, tau_c: null, entity_check: null, tau_adm: null, tau_casc: 0.05983411677241349}
+      tau_adm_grid_R1: [0.3032017034154463, 0.4107, 0.4532, 0.4742, 0.4891, 0.5062, 0.5183, 0.5387, 0.5546, 0.5711, .inf]
+      tau_adm_grid_R2: [0.05697719614105494, 0.4477, 0.4581, 0.4749, 0.4846, 0.4996, 0.5115, 0.5249, 0.5422, 0.5701, .inf]
+      tau_adm_grid_R3: [0.0, 0.2, 0.4, 0.6, 0.8, .inf]

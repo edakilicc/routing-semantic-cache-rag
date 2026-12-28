@@ -1,0 +1,115 @@
+{
+  "ts": "2026-12-15T13:22:51.918+00:00",
+  "steps": [
+    "cost",
+    "errors"
+  ],
+  "live_groq_prices_on_openrouter": {
+    "openai/gpt-oss-20b": {
+      "input": 0.16999999999999998,
+      "output": 0.36
+    },
+    "openai/gpt-oss-120b": {
+      "input": 0.33,
+      "output": 0.71
+    }
+  },
+  "connection": [],
+  "error_behaviour": [
+    {
+      "qid": "5ae143ed55429920d5234360",
+      "model": "openai/gpt-oss-20b",
+      "answer": null,
+      "error": "no_final_answer",
+      "n_rejected": 2,
+      "rejected": [
+        {
+          "code": "upstream_400",
+          "failed_generation": null,
+          "recovered_from": null
+        },
+        {
+          "code": "upstream_400",
+          "failed_generation": null,
+          "recovered_from": null
+        }
+      ]
+    },
+    {
+      "qid": "5ae143ed55429920d5234360",
+      "model": "openai/gpt-oss-120b",
+      "answer": "1755",
+      "error": null,
+      "n_rejected": 3,
+      "rejected": [
+        {
+          "code": "upstream_400",
+          "failed_generation": null,
+          "recovered_from": null
+        },
+        {
+          "code": "upstream_400",
+          "failed_generation": null,
+          "recovered_from": null
+        },
+        {
+          "code": "upstream_400",
+          "failed_generation": null,
+          "recovered_from": null
+        }
+      ]
+    }
+  ],
+  "latency_ms": {
+    "groq": [],
+    "openrouter": []
+  },
+  "cost_pairs": [
+    [
+      9.401e-05,
+      7.353e-05
+    ],
+    [
+      0.00014099000000000002,
+      0.00014099
+    ],
+    [
+      0.00020245000000000001,
+      0.00020245
+    ],
+    [
+      0.00025048000000000003,
+      0.00025048
+    ],
+    [
+      0.00018732,
+      0.00018732
+    ],
+    [
+      0.0002705,
+      0.00022954
+    ],
+    [
+      0.00047377,
+      0.00047377
+    ]
+  ],
+  "cost_summary": {
+    "n_calls": 7,
+    "computed_total": 0.0016195200000000002,
+    "billed_total": 0.0015580799999999999,
+    "diff_pct": -3.7937166567872134,
+    "per_call_diff_pct": [
+      -21.78,
+      -0.0,
+      -0.0,
+      -0.0,
+      0.0,
+      -15.14,
+      0.0
+    ]
+  },
+  "openrouter_key_usage_before": 0.00129607,
+  "openrouter_key_usage_after": 0.00129607,
+  "spent_tracked_usd": 0.0015580799999999999
+}

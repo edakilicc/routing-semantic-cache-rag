@@ -1,0 +1,935 @@
+{
+  "meta": {
+    "dataset": "musique",
+    "split": "test",
+    "decision": "PLAN.md 27 (locked thresholds, no grid)",
+    "n_stream": 148,
+    "by_kind": {
+      "original": 90,
+      "paraphrase": 53,
+      "edit": 5
+    },
+    "n_gold": 143,
+    "n_groups": 95,
+    "n_boot": 2000,
+    "seed": 42,
+    "cascade_model": {
+      "n_train": 120,
+      "positive_rate": 0.24166666666666667,
+      "coef_standardised": {
+        "n_searches": -0.7958665740712276,
+        "log1p_answer_words": 0.3869104602452635,
+        "rejected": -0.3804263212435527,
+        "p_hat": 0.8285952982934643
+      },
+      "intercept": -1.4435377856371363
+    },
+    "overhead_ms_mean": {
+      "embed": 53.2402452698915,
+      "router": 121.64587837823264,
+      "entity": 21.662540541296334
+    },
+    "posthoc_verifier": {
+      "pairs": 13,
+      "verdicts": 13,
+      "missing": 0,
+      "said_same": 13,
+      "cost_usd": 0.00051555,
+      "latency_ms_mean": 304.0307692307692
+    }
+  },
+  "results": {
+    "C0": {
+      "setting": {
+        "config": "C0",
+        "tau_r": NaN,
+        "tau_c": NaN,
+        "entity_check": null,
+        "tau_adm": NaN,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.3986013986013986,
+      "F1": 0.4680844408117136,
+      "cost_usd": 0.23492092,
+      "cost_per_q": 0.0015873035135135136,
+      "cost_nodisc_usd": 0.26592764,
+      "mean_lat_s": 2.9160578231292513,
+      "p95_lat_s": 5.085779999999996,
+      "n_lat_invalid": 1.0,
+      "share_small": 0.0,
+      "share_escalated": 0.0,
+      "hit_rate": 0.0,
+      "n_hits": 0.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 0.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.0,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        null,
+        null
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 0.0,
+      "dEM_vs_C0": 0.0,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.0,
+        0.02616152370990237
+      ],
+      "EM_ci95": [
+        0.3082060063224447,
+        0.49677152317880746
+      ],
+      "F1_ci95": [
+        0.3730004396733777,
+        0.56551165595662
+      ],
+      "dEM_vs_C0_ci95": [
+        0.0,
+        0.0
+      ],
+      "cost_per_q_ci95": [
+        0.00144394670303888,
+        0.0017335771637540308
+      ],
+      "p95_lat_s_ci95": [
+        4.167886375,
+        5.984075000000001
+      ],
+      "hit_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "net_em_points_total": 0.0
+      }
+    },
+    "C1": {
+      "setting": {
+        "config": "C1",
+        "tau_r": 0.14040352009850135,
+        "tau_c": NaN,
+        "entity_check": null,
+        "tau_adm": NaN,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.32867132867132864,
+      "F1": 0.4044849090303636,
+      "cost_usd": 0.14683942,
+      "cost_per_q": 0.0009921582432432432,
+      "cost_nodisc_usd": 0.16525094,
+      "mean_lat_s": 2.6152078612244463,
+      "p95_lat_s": 4.553016469983383,
+      "n_lat_invalid": 1.0,
+      "share_small": 0.75,
+      "share_escalated": 0.0,
+      "hit_rate": 0.0,
+      "n_hits": 0.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 0.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.0,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        null,
+        null
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 121.64587837823264,
+      "dEM_vs_C0": -0.06993006993006995,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.0,
+        0.02616152370990237
+      ],
+      "EM_ci95": [
+        0.23663735300185681,
+        0.42105263157894735
+      ],
+      "F1_ci95": [
+        0.3143868590559767,
+        0.4963506342386578
+      ],
+      "dEM_vs_C0_ci95": [
+        -0.13608048057932848,
+        -0.005603448275862846
+      ],
+      "cost_per_q_ci95": [
+        0.0008622835725364559,
+        0.001142103900556573
+      ],
+      "p95_lat_s_ci95": [
+        3.8913525000130758,
+        5.292773308501142
+      ],
+      "hit_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 17,
+          "gains": 7,
+          "net_em_points": -6.993006993006993
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "net_em_points_total": -6.993006993006995
+      }
+    },
+    "C2": {
+      "setting": {
+        "config": "C2",
+        "tau_r": NaN,
+        "tau_c": 0.97,
+        "entity_check": true,
+        "tau_adm": NaN,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.40559440559440557,
+      "F1": 0.47507744780472055,
+      "cost_usd": 0.22169031,
+      "cost_per_q": 0.0014979075,
+      "cost_nodisc_usd": 0.25040327,
+      "mean_lat_s": 2.603297056463615,
+      "p95_lat_s": 4.896546770004518,
+      "n_lat_invalid": 1.0,
+      "share_small": 0.0,
+      "share_escalated": 0.0,
+      "hit_rate": 0.05405405405405406,
+      "n_hits": 8.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 0.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.1509433962264151,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 74.95638919027516,
+      "dEM_vs_C0": 0.006993006993006978,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.0,
+        0.02616152370990237
+      ],
+      "EM_ci95": [
+        0.31467532467532466,
+        0.5034507214477867
+      ],
+      "F1_ci95": [
+        0.3803856537727505,
+        0.5724776937223363
+      ],
+      "dEM_vs_C0_ci95": [
+        0.0,
+        0.022388059701492546
+      ],
+      "cost_per_q_ci95": [
+        0.0013641466159447823,
+        0.0016483298124221671
+      ],
+      "p95_lat_s_ci95": [
+        4.185197399996192,
+        5.947229121976735
+      ],
+      "hit_rate_ci95": [
+        0.02127659574468085,
+        0.08805493895671473
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 1,
+          "net_em_points": 0.6993006993006993
+        },
+        "net_em_points_total": 0.6993006993006978
+      }
+    },
+    "C3": {
+      "setting": {
+        "config": "C3",
+        "tau_r": 0.13776383865532676,
+        "tau_c": 0.97,
+        "entity_check": true,
+        "tau_adm": NaN,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.3146853146853147,
+      "F1": 0.39329609784155245,
+      "cost_usd": 0.14015783,
+      "cost_per_q": 0.0009470123648648649,
+      "cost_nodisc_usd": 0.15727911,
+      "mean_lat_s": 2.5349711836750095,
+      "p95_lat_s": 4.521162770016997,
+      "n_lat_invalid": 1.0,
+      "share_small": 0.7027027027027027,
+      "share_escalated": 0.0,
+      "hit_rate": 0.05405405405405406,
+      "n_hits": 8.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 6.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.1509433962264151,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 189.8376554069015,
+      "dEM_vs_C0": -0.0839160839160839,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.01936911089693883,
+        0.08851312411003467
+      ],
+      "EM_ci95": [
+        0.2206871196754564,
+        0.40909853569249544
+      ],
+      "F1_ci95": [
+        0.3017823069310369,
+        0.48781443748274445
+      ],
+      "dEM_vs_C0_ci95": [
+        -0.15671641791044774,
+        -0.013886494252873582
+      ],
+      "cost_per_q_ci95": [
+        0.0008158167969712408,
+        0.0010919003598802535
+      ],
+      "p95_lat_s_ci95": [
+        3.9511824000251945,
+        5.242718738256366
+      ],
+      "hit_rate_ci95": [
+        0.02127659574468085,
+        0.08805493895671473
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 17,
+          "gains": 6,
+          "net_em_points": -7.6923076923076925
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 1,
+          "gains": 0,
+          "net_em_points": -0.6993006993006993
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "net_em_points_total": -8.39160839160839
+      }
+    },
+    "C4": {
+      "setting": {
+        "config": "C4",
+        "tau_r": 0.13776383865532676,
+        "tau_c": 0.97,
+        "entity_check": true,
+        "tau_adm": 0.14040352009850135,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.3146853146853147,
+      "F1": 0.39329609784155245,
+      "cost_usd": 0.14015783,
+      "cost_per_q": 0.0009470123648648649,
+      "cost_nodisc_usd": 0.15727911,
+      "mean_lat_s": 2.540799549660097,
+      "p95_lat_s": 4.521157910009094,
+      "n_lat_invalid": 1.0,
+      "share_small": 0.7027027027027027,
+      "share_escalated": 0.0,
+      "hit_rate": 0.05405405405405406,
+      "n_hits": 8.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 6.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.1509433962264151,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        0.0,
+        0.3244156195108769
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 195.6266547298386,
+      "dEM_vs_C0": -0.0839160839160839,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.01936911089693883,
+        0.08851312411003467
+      ],
+      "EM_ci95": [
+        0.2206871196754564,
+        0.40909853569249544
+      ],
+      "F1_ci95": [
+        0.3017823069310369,
+        0.48781443748274445
+      ],
+      "dEM_vs_C0_ci95": [
+        -0.15671641791044774,
+        -0.013886494252873582
+      ],
+      "cost_per_q_ci95": [
+        0.0008158167969712408,
+        0.0010919003598802535
+      ],
+      "p95_lat_s_ci95": [
+        3.951183200031286,
+        5.242722575119327
+      ],
+      "hit_rate_ci95": [
+        0.02127659574468085,
+        0.08805493895671473
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 17,
+          "gains": 6,
+          "net_em_points": -7.6923076923076925
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 1,
+          "gains": 0,
+          "net_em_points": -0.6993006993006993
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "net_em_points_total": -8.39160839160839
+      }
+    },
+    "C4_strong_admission": {
+      "setting": {
+        "config": "C4",
+        "tau_r": 0.1681929679952347,
+        "tau_c": 0.97,
+        "entity_check": true,
+        "tau_adm": Infinity,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.3356643356643357,
+      "F1": 0.4044849090303636,
+      "cost_usd": 0.15504858000000002,
+      "cost_per_q": 0.0010476255405405407,
+      "cost_nodisc_usd": 0.17446362000000004,
+      "mean_lat_s": 2.6515746455794154,
+      "p95_lat_s": 4.521147680003958,
+      "n_lat_invalid": 1.0,
+      "share_small": 0.668918918918919,
+      "share_escalated": 0.0,
+      "hit_rate": 0.013513513513513514,
+      "n_hits": 2.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 0.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.03773584905660377,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        0.0,
+        0.6576280471103807
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 194.96272635257588,
+      "dEM_vs_C0": -0.06293706293706292,
+      "n_admission_refused": 99.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.0,
+        0.02616152370990237
+      ],
+      "EM_ci95": [
+        0.24324324324324326,
+        0.43055809002433093
+      ],
+      "F1_ci95": [
+        0.31206502180036866,
+        0.49896369690875686
+      ],
+      "dEM_vs_C0_ci95": [
+        -0.13104329222250194,
+        0.006667785234899312
+      ],
+      "cost_per_q_ci95": [
+        0.0009113259088576157,
+        0.0012130480653814975
+      ],
+      "p95_lat_s_ci95": [
+        3.951178300023079,
+        5.358043602012563
+      ],
+      "hit_rate_ci95": [
+        0.0,
+        0.03425247992442132
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 17,
+          "gains": 7,
+          "net_em_points": -6.993006993006993
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 1,
+          "net_em_points": 0.6993006993006993
+        },
+        "net_em_points_total": -6.2937062937062915
+      }
+    },
+    "C5": {
+      "setting": {
+        "config": "C5",
+        "tau_r": NaN,
+        "tau_c": NaN,
+        "entity_check": null,
+        "tau_adm": NaN,
+        "tau_casc": 0.11042062803082547,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.36363636363636365,
+      "F1": 0.4453939999394545,
+      "cost_usd": 0.20763148,
+      "cost_per_q": 0.0014029154054054054,
+      "cost_nodisc_usd": 0.22774284,
+      "mean_lat_s": 3.6432972297295847,
+      "p95_lat_s": 7.906612999985012,
+      "n_lat_invalid": 0.0,
+      "share_small": 0.6554054054054054,
+      "share_escalated": 0.34459459459459457,
+      "hit_rate": 0.0,
+      "n_hits": 0.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 0.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.0,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        null,
+        null
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 121.64587837823264,
+      "dEM_vs_C0": -0.03496503496503495,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.0,
+        0.02616152370990237
+      ],
+      "EM_ci95": [
+        0.2714726879902306,
+        0.4637880862718246
+      ],
+      "F1_ci95": [
+        0.3530498344467715,
+        0.540669083843154
+      ],
+      "dEM_vs_C0_ci95": [
+        -0.10869565217391303,
+        0.040540540540540515
+      ],
+      "cost_per_q_ci95": [
+        0.0011964832198630138,
+        0.0016325347657211212
+      ],
+      "p95_lat_s_ci95": [
+        6.928521953245606,
+        8.496781799985888
+      ],
+      "hit_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 14,
+          "gains": 9,
+          "net_em_points": -3.4965034965034967
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "net_em_points_total": -3.496503496503495
+      }
+    },
+    "small_only": {
+      "setting": {
+        "config": "small_only",
+        "tau_r": NaN,
+        "tau_c": NaN,
+        "entity_check": null,
+        "tau_adm": NaN,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.3146853146853147,
+      "F1": 0.3981079526534072,
+      "cost_usd": 0.11325291,
+      "cost_per_q": 0.0007652223648648649,
+      "cost_nodisc_usd": 0.12660587,
+      "mean_lat_s": 2.4931770270270275,
+      "p95_lat_s": 4.347305,
+      "n_lat_invalid": 0.0,
+      "share_small": 1.0,
+      "share_escalated": 0.0,
+      "hit_rate": 0.0,
+      "n_hits": 0.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 0.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.0,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        null,
+        null
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 0.0,
+      "dEM_vs_C0": -0.0839160839160839,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.0,
+        0.02616152370990237
+      ],
+      "EM_ci95": [
+        0.2269369731031714,
+        0.41096861945011165
+      ],
+      "F1_ci95": [
+        0.3065746304552275,
+        0.4929577617049984
+      ],
+      "dEM_vs_C0_ci95": [
+        -0.16088794926004232,
+        0.0
+      ],
+      "cost_per_q_ci95": [
+        0.0006944186234985158,
+        0.0008389810676470588
+      ],
+      "p95_lat_s_ci95": [
+        3.8636937500000004,
+        5.1425
+      ],
+      "hit_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 22,
+          "gains": 10,
+          "net_em_points": -8.391608391608392
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "net_em_points_total": -8.39160839160839
+      }
+    },
+    "oracle": {
+      "setting": {
+        "config": "oracle",
+        "tau_r": NaN,
+        "tau_c": NaN,
+        "entity_check": null,
+        "tau_adm": NaN,
+        "tau_casc": NaN,
+        "ordinal_check": false
+      },
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "EM": 0.46853146853146854,
+      "F1": 0.5362662589935318,
+      "cost_usd": 0.19572488000000005,
+      "cost_per_q": 0.0013224654054054057,
+      "cost_nodisc_usd": 0.22118152,
+      "mean_lat_s": 2.8015251700680275,
+      "p95_lat_s": 4.81579,
+      "n_lat_invalid": 1.0,
+      "share_small": 0.30405405405405406,
+      "share_escalated": 0.0,
+      "hit_rate": 0.0,
+      "n_hits": 0.0,
+      "n_false_hits": 0.0,
+      "false_hit_rate": 0.0,
+      "propagated_errors": 0.0,
+      "n_bypass": 0.0,
+      "para_hit_rate": 0.0,
+      "edit_false_hits": 0.0,
+      "n_edits": 5.0,
+      "false_hit_rate_ci95": [
+        null,
+        null
+      ],
+      "edit_false_hit_rate": 0.0,
+      "edit_false_hit_ci95": [
+        0.0,
+        0.43449149475208104
+      ],
+      "mean_overhead_ms": 0.0,
+      "dEM_vs_C0": 0.06993006993006995,
+      "n_admission_refused": 0.0,
+      "n_groups": 95.0,
+      "propagated_rate_ci95": [
+        0.0,
+        0.02616152370990237
+      ],
+      "EM_ci95": [
+        0.37140859140859145,
+        0.569236111111111
+      ],
+      "F1_ci95": [
+        0.44349818843547817,
+        0.6310307903125066
+      ],
+      "dEM_vs_C0_ci95": [
+        0.027206287920573665,
+        0.1232876712328767
+      ],
+      "cost_per_q_ci95": [
+        0.0011619500401771445,
+        0.001486295853949967
+      ],
+      "p95_lat_s_ci95": [
+        4.076332875,
+        5.722607374999996
+      ],
+      "hit_rate_ci95": [
+        0.0,
+        0.0
+      ],
+      "decomposition_vs_C0": {
+        "routing": {
+          "losses": 0,
+          "gains": 10,
+          "net_em_points": 6.993006993006993
+        },
+        "cache_false_hit": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "error_propagation": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "strong_entry_reuse": {
+          "losses": 0,
+          "gains": 0,
+          "net_em_points": 0.0
+        },
+        "net_em_points_total": 6.993006993006995
+      }
+    },
+    "random_same_share_as_C1": {
+      "config": "random",
+      "share_small": 0.75,
+      "n_items": 148.0,
+      "n_gold": 143.0,
+      "n_draws": 1000.0,
+      "interval": "2.5-97.5 percentiles of the draws (routing only)",
+      "EM": 0.33532867132867133,
+      "EM_ci95": [
+        0.3006993006993007,
+        0.3706293706293706
+      ],
+      "dEM_vs_C0": -0.06327272727272727,
+      "dEM_vs_C0_ci95": [
+        -0.09790209790209792,
+        -0.02797202797202797
+      ],
+      "cost_per_q": 0.0009714141933783784,
+      "cost_per_q_ci95": [
+        0.0009257652111486487,
+        0.0010163081114864865
+      ],
+      "p95_lat_s": 4.646095694968534,
+      "p95_lat_s_ci95": [
+        4.2184655490121905,
+        5.206593959996354
+      ]
+    }
+  }
+}

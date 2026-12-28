@@ -1,0 +1,114 @@
+{
+ "source": "MuSiQue(split='train')",
+ "source_questions": 19938,
+ "level_filter": null,
+ "pool": 19938,
+ "excluded_logged_or_sampled": 0,
+ "seed": 42,
+ "near_duplicate_cos": 0.95,
+ "reference_texts": 2237,
+ "stratum": "hop count",
+ "quotas": {
+  "2hop": 2487,
+  "3hop": 1619,
+  "4hop": 894
+ },
+ "skipped_near_duplicates": {
+  "2hop": 13,
+  "3hop": 14,
+  "4hop": 18
+ },
+ "n": 5000,
+ "parts": {
+  "musique_p2t1": {
+   "phase2_train_part": 1,
+   "of": 6,
+   "questions": 834,
+   "qtype": {
+    "2hop": 415,
+    "3hop1": 237,
+    "3hop2": 33,
+    "4hop2": 12,
+    "4hop1": 81,
+    "4hop3": 56
+   },
+   "corpus_paragraphs": 11607,
+   "questions_lt2_support": 0
+  },
+  "musique_p2t2": {
+   "phase2_train_part": 2,
+   "of": 6,
+   "questions": 834,
+   "qtype": {
+    "2hop": 415,
+    "3hop1": 230,
+    "3hop2": 40,
+    "4hop3": 48,
+    "4hop2": 21,
+    "4hop1": 80
+   },
+   "corpus_paragraphs": 11784,
+   "questions_lt2_support": 0
+  },
+  "musique_p2t3": {
+   "phase2_train_part": 3,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "2hop": 415,
+    "3hop1": 231,
+    "3hop2": 38,
+    "4hop1": 85,
+    "4hop3": 45,
+    "4hop2": 19
+   },
+   "corpus_paragraphs": 11819,
+   "questions_lt2_support": 0
+  },
+  "musique_p2t4": {
+   "phase2_train_part": 4,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "2hop": 414,
+    "3hop1": 228,
+    "3hop2": 42,
+    "4hop1": 84,
+    "4hop3": 50,
+    "4hop2": 15
+   },
+   "corpus_paragraphs": 11577,
+   "questions_lt2_support": 0
+  },
+  "musique_p2t5": {
+   "phase2_train_part": 5,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "2hop": 414,
+    "3hop1": 227,
+    "3hop2": 43,
+    "4hop3": 40,
+    "4hop1": 94,
+    "4hop2": 15
+   },
+   "corpus_paragraphs": 11815,
+   "questions_lt2_support": 0
+  },
+  "musique_p2t6": {
+   "phase2_train_part": 6,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "2hop": 414,
+    "3hop1": 225,
+    "3hop2": 45,
+    "4hop1": 79,
+    "4hop3": 53,
+    "4hop2": 17
+   },
+   "corpus_paragraphs": 11944,
+   "questions_lt2_support": 0
+  }
+ }
+}

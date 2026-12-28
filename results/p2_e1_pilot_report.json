@@ -1,0 +1,943 @@
+{
+ "rule": "PLAN.md 6.3 (pre-registered, unchanged)",
+ "per_dataset": {
+  "hotpotqa": {
+   "qwen4": {
+    "n_jobs": 100,
+    "EM": 0.55,
+    "F1": 0.7735144477947682,
+    "S": 0.05,
+    "A": 0.03,
+    "oracle_EM": 0.6,
+    "oracle_cost_per_job": 0.0004934790999999999,
+    "oracle_saving": 0.44530822161094263,
+    "cost_per_job": 0.00016734503999999998,
+    "cost_ratio_to_120b": 0.18810303788384944,
+    "CI95": {
+     "EM": [
+      0.45975000000000005,
+      0.65
+     ],
+     "S": [
+      0.01,
+      0.1
+     ],
+     "A": [
+      0.0,
+      0.07
+     ],
+     "oracle_EM": [
+      0.5,
+      0.69
+     ],
+     "oracle_saving": [
+      0.3505485508386815,
+      0.5446960485196567
+     ],
+     "cost_ratio_to_120b": [
+      0.1625867132941717,
+      0.2166260552373111
+     ]
+    },
+    "mean_latency_s": 4.997844,
+    "p95_latency_s": 9.620969999999998,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.0,
+    "no_answer_rate": 0.0,
+    "tool_success_rate": 1.0,
+    "upstream_calls": 274,
+    "upstream_ok": 274,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 2.74,
+    "mean_wall_s": 4.998507999999998,
+    "strong_EM": 0.57,
+    "strong_cost_per_job": 0.0008896456,
+    "strong_p95_latency_s": 3.666574999999999
+   },
+   "mistral": {
+    "n_jobs": 100,
+    "EM": 0.58,
+    "F1": 0.7357302436125965,
+    "S": 0.06,
+    "A": 0.07,
+    "oracle_EM": 0.64,
+    "oracle_cost_per_job": 0.0005583216,
+    "oracle_saving": 0.37242245676255803,
+    "cost_per_job": 0.00032848925000000004,
+    "cost_ratio_to_120b": 0.36923607557885973,
+    "CI95": {
+     "EM": [
+      0.48,
+      0.67
+     ],
+     "S": [
+      0.02,
+      0.11
+     ],
+     "A": [
+      0.02,
+      0.12
+     ],
+     "oracle_EM": [
+      0.54,
+      0.73
+     ],
+     "oracle_saving": [
+      0.2786894721132916,
+      0.4606665518284447
+     ],
+     "cost_ratio_to_120b": [
+      0.3213319294902228,
+      0.4271962343949586
+     ]
+    },
+    "mean_latency_s": 7.1104910000000014,
+    "p95_latency_s": 13.939484999999998,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.0,
+    "no_answer_rate": 0.0,
+    "tool_success_rate": 1.0,
+    "upstream_calls": 377,
+    "upstream_ok": 377,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 3.77,
+    "mean_wall_s": 7.111700999999999,
+    "strong_EM": 0.57,
+    "strong_cost_per_job": 0.0008896456,
+    "strong_p95_latency_s": 3.666574999999999
+   },
+   "gemma4": {
+    "n_jobs": 100,
+    "EM": 0.56,
+    "F1": 0.7462226662226663,
+    "S": 0.08,
+    "A": 0.07,
+    "oracle_EM": 0.64,
+    "oracle_cost_per_job": 0.0006310226,
+    "oracle_saving": 0.2907033991962643,
+    "cost_per_job": 0.0006064244,
+    "cost_ratio_to_120b": 0.6816471637694831,
+    "CI95": {
+     "EM": [
+      0.46,
+      0.65
+     ],
+     "S": [
+      0.03,
+      0.14
+     ],
+     "A": [
+      0.02,
+      0.12
+     ],
+     "oracle_EM": [
+      0.54,
+      0.73
+     ],
+     "oracle_saving": [
+      0.21185664729235082,
+      0.3680218255209655
+     ],
+     "cost_ratio_to_120b": [
+      0.5742776746310226,
+      0.8052981514293613
+     ]
+    },
+    "mean_latency_s": 18.714522000000002,
+    "p95_latency_s": 73.62143499999999,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.0,
+    "no_answer_rate": 0.09,
+    "tool_success_rate": 0.91,
+    "upstream_calls": 321,
+    "upstream_ok": 321,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 3.21,
+    "mean_wall_s": 18.71567,
+    "strong_EM": 0.57,
+    "strong_cost_per_job": 0.0008896456,
+    "strong_p95_latency_s": 3.666574999999999
+   },
+   "nemotron": {
+    "n_jobs": 100,
+    "EM": 0.45,
+    "F1": 0.6166479925303454,
+    "S": 0.18,
+    "A": 0.06,
+    "oracle_EM": 0.63,
+    "oracle_cost_per_job": 0.0008002867999999999,
+    "oracle_saving": 0.10044314275257482,
+    "cost_per_job": 0.00090170916,
+    "cost_ratio_to_120b": 1.013559961404856,
+    "CI95": {
+     "EM": [
+      0.35,
+      0.54
+     ],
+     "S": [
+      0.11,
+      0.26
+     ],
+     "A": [
+      0.02,
+      0.11
+     ],
+     "oracle_EM": [
+      0.53,
+      0.72
+     ],
+     "oracle_saving": [
+      -0.012419286713209104,
+      0.20073374967657126
+     ],
+     "cost_ratio_to_120b": [
+      0.8571731729027802,
+      1.2071321671803255
+     ]
+    },
+    "mean_latency_s": 8.883967,
+    "p95_latency_s": 19.155494999999995,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.0,
+    "no_answer_rate": 0.05,
+    "tool_success_rate": 0.86,
+    "upstream_calls": 347,
+    "upstream_ok": 347,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 3.47,
+    "mean_wall_s": 8.884775999999999,
+    "strong_EM": 0.57,
+    "strong_cost_per_job": 0.0008896456,
+    "strong_p95_latency_s": 3.666574999999999
+   },
+   "llama31": {
+    "n_jobs": 100,
+    "EM": 0.4,
+    "F1": 0.5530150960150961,
+    "S": 0.24,
+    "A": 0.07,
+    "oracle_EM": 0.64,
+    "oracle_cost_per_job": 0.0006355662000000001,
+    "oracle_saving": 0.2855961969575299,
+    "cost_per_job": 0.0002759869,
+    "cost_ratio_to_120b": 0.31022117121694304,
+    "CI95": {
+     "EM": [
+      0.31,
+      0.5
+     ],
+     "S": [
+      0.16,
+      0.32
+     ],
+     "A": [
+      0.029750000000000013,
+      0.12
+     ],
+     "oracle_EM": [
+      0.54,
+      0.73
+     ],
+     "oracle_saving": [
+      0.19680932752079924,
+      0.3744744611982846
+     ],
+     "cost_ratio_to_120b": [
+      0.27570895467356415,
+      0.3547148474869138
+     ]
+    },
+    "mean_latency_s": 1.867171,
+    "p95_latency_s": 2.460295,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.01,
+    "no_answer_rate": 0.01,
+    "tool_success_rate": 0.99,
+    "upstream_calls": 486,
+    "upstream_ok": 486,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 4.86,
+    "mean_wall_s": 1.8743480000000003,
+    "strong_EM": 0.57,
+    "strong_cost_per_job": 0.0008896456,
+    "strong_p95_latency_s": 3.666574999999999
+   }
+  },
+  "musique": {
+   "qwen4": {
+    "n_jobs": 100,
+    "EM": 0.43,
+    "F1": 0.555865873015873,
+    "S": 0.07,
+    "A": 0.16,
+    "oracle_EM": 0.5,
+    "oracle_cost_per_job": 0.00118445196,
+    "oracle_saving": 0.27023957567808543,
+    "cost_per_job": 0.0006523276799999998,
+    "cost_ratio_to_120b": 0.4019098626454466,
+    "CI95": {
+     "EM": [
+      0.33,
+      0.53
+     ],
+     "S": [
+      0.02,
+      0.12
+     ],
+     "A": [
+      0.09,
+      0.23
+     ],
+     "oracle_EM": [
+      0.39975000000000005,
+      0.6
+     ],
+     "oracle_saving": [
+      0.18506803009799133,
+      0.3608630505425963
+     ],
+     "cost_ratio_to_120b": [
+      0.33371040474600305,
+      0.4747152054616458
+     ]
+    },
+    "mean_latency_s": 16.18838,
+    "p95_latency_s": 45.677804999999985,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.01,
+    "no_answer_rate": 0.01,
+    "tool_success_rate": 0.99,
+    "upstream_calls": 393,
+    "upstream_ok": 393,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 3.93,
+    "mean_wall_s": 16.203932999999996,
+    "strong_EM": 0.34,
+    "strong_cost_per_job": 0.0016230695999999998,
+    "strong_p95_latency_s": 4.369585
+   },
+   "mistral": {
+    "n_jobs": 100,
+    "EM": 0.33,
+    "F1": 0.4459285714285714,
+    "S": 0.12,
+    "A": 0.11,
+    "oracle_EM": 0.45,
+    "oracle_cost_per_job": 0.0013043244500000003,
+    "oracle_saving": 0.1963841538280302,
+    "cost_per_job": 0.00044505749999999996,
+    "cost_ratio_to_120b": 0.27420727983568915,
+    "CI95": {
+     "EM": [
+      0.24,
+      0.42
+     ],
+     "S": [
+      0.06,
+      0.18
+     ],
+     "A": [
+      0.05,
+      0.17
+     ],
+     "oracle_EM": [
+      0.35,
+      0.55
+     ],
+     "oracle_saving": [
+      0.1259042543585129,
+      0.27456050580557506
+     ],
+     "cost_ratio_to_120b": [
+      0.24600461887585265,
+      0.3069423471260219
+     ]
+    },
+    "mean_latency_s": 9.379495,
+    "p95_latency_s": 16.190269999999998,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.0,
+    "no_answer_rate": 0.0,
+    "tool_success_rate": 1.0,
+    "upstream_calls": 434,
+    "upstream_ok": 434,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 4.34,
+    "mean_wall_s": 9.381962000000001,
+    "strong_EM": 0.34,
+    "strong_cost_per_job": 0.0016230695999999998,
+    "strong_p95_latency_s": 4.369585
+   },
+   "gemma4": {
+    "incomplete": 52
+   },
+   "nemotron": {
+    "incomplete": 41
+   },
+   "llama31": {
+    "n_jobs": 100,
+    "EM": 0.16,
+    "F1": 0.24866666666666667,
+    "S": 0.24,
+    "A": 0.06,
+    "oracle_EM": 0.4,
+    "oracle_cost_per_job": 0.0014131844000000002,
+    "oracle_saving": 0.1293137398420866,
+    "cost_per_job": 0.0002940784,
+    "cost_ratio_to_120b": 0.18118656156211665,
+    "CI95": {
+     "EM": [
+      0.09,
+      0.23
+     ],
+     "S": [
+      0.16,
+      0.32
+     ],
+     "A": [
+      0.02,
+      0.11
+     ],
+     "oracle_EM": [
+      0.3,
+      0.5
+     ],
+     "oracle_saving": [
+      0.06263657586563567,
+      0.20099648942025009
+     ],
+     "cost_ratio_to_120b": [
+      0.1655815649876428,
+      0.20151212937661048
+     ]
+    },
+    "mean_latency_s": 1.611173,
+    "p95_latency_s": 1.975515,
+    "latency_invalid_60s": 0,
+    "reject_rate_calls": 0.0,
+    "llm_error_rate": 0.02,
+    "no_answer_rate": 0.02,
+    "tool_success_rate": 0.98,
+    "upstream_calls": 496,
+    "upstream_ok": 496,
+    "upstream_unknown_calls": 0,
+    "mean_calls": 4.96,
+    "mean_wall_s": 1.6175129999999998,
+    "strong_EM": 0.34,
+    "strong_cost_per_job": 0.0016230695999999998,
+    "strong_p95_latency_s": 4.369585
+   }
+  }
+ },
+ "reference_20b": {
+  "hotpotqa": {
+   "n_jobs": 100,
+   "EM": 0.51,
+   "F1": 0.6941746880570411,
+   "S": 0.1,
+   "A": 0.04,
+   "oracle_EM": 0.61,
+   "oracle_cost_per_job": 0.0006713615,
+   "oracle_saving": 0.24536073690467297,
+   "cost_per_job": 0.00044321070000000006,
+   "cost_ratio_to_120b": 0.4981879301150931,
+   "CI95": {
+    "EM": [
+     0.41,
+     0.61
+    ],
+    "S": [
+     0.049750000000000016,
+     0.16
+    ],
+    "A": [
+     0.01,
+     0.08
+    ],
+    "oracle_EM": [
+     0.51,
+     0.7
+    ],
+    "oracle_saving": [
+     0.18154938492305703,
+     0.31201636144696204
+    ],
+    "cost_ratio_to_120b": [
+     0.4602538311235484,
+     0.540602169835221
+    ]
+   },
+   "mean_latency_s": 1.6341259999999997,
+   "p95_latency_s": 3.4465850000000002,
+   "latency_invalid_60s": 0,
+   "reject_rate_calls": 0.010309278350515464,
+   "llm_error_rate": 0.0,
+   "no_answer_rate": 0.0,
+   "tool_success_rate": 0.99,
+   "upstream_calls": 288,
+   "upstream_ok": 288,
+   "upstream_unknown_calls": 3,
+   "mean_calls": 2.91,
+   "mean_wall_s": 1.6349649999999998,
+   "strong_EM": 0.57,
+   "strong_cost_per_job": 0.0008896456,
+   "strong_p95_latency_s": 3.666574999999999
+  },
+  "musique": {
+   "n_jobs": 100,
+   "EM": 0.25,
+   "F1": 0.35233333333333333,
+   "S": 0.16,
+   "A": 0.07,
+   "oracle_EM": 0.41,
+   "oracle_cost_per_job": 0.0013840337000000002,
+   "oracle_saving": 0.14727396779534252,
+   "cost_per_job": 0.0007524181000000001,
+   "cost_ratio_to_120b": 0.46357722429155235,
+   "CI95": {
+    "EM": [
+     0.17,
+     0.34
+    ],
+    "S": [
+     0.09,
+     0.23
+    ],
+    "A": [
+     0.029750000000000013,
+     0.12
+    ],
+    "oracle_EM": [
+     0.32,
+     0.5
+    ],
+    "oracle_saving": [
+     0.07810741848867325,
+     0.21897780971199177
+    ],
+    "cost_ratio_to_120b": [
+     0.4133056036719732,
+     0.5203240280088517
+    ]
+   },
+   "mean_latency_s": 2.2818676767676767,
+   "p95_latency_s": 3.97965,
+   "latency_invalid_60s": 1,
+   "reject_rate_calls": 0.005405405405405406,
+   "llm_error_rate": 0.0,
+   "no_answer_rate": 0.0,
+   "tool_success_rate": 0.97,
+   "upstream_calls": 368,
+   "upstream_ok": 368,
+   "upstream_unknown_calls": 2,
+   "mean_calls": 3.7,
+   "mean_wall_s": 18.652480999999998,
+   "strong_EM": 0.34,
+   "strong_cost_per_job": 0.0016230695999999998,
+   "strong_p95_latency_s": 4.369585
+  }
+ },
+ "pooled": {
+  "qwen4": {
+   "n_jobs": 200,
+   "EM": 0.49,
+   "F1": 0.6646901604053207,
+   "S": 0.06,
+   "A": 0.095,
+   "oracle_EM": 0.55,
+   "oracle_cost_per_job": 0.0008389655299999999,
+   "oracle_saving": 0.3322239384710214,
+   "cost_per_job": 0.00040983636,
+   "cost_ratio_to_120b": 0.3262099580565278,
+   "CI95": {
+    "EM": [
+     0.42,
+     0.56
+    ],
+    "S": [
+     0.03,
+     0.095
+    ],
+    "A": [
+     0.055,
+     0.14
+    ],
+    "oracle_EM": [
+     0.48,
+     0.62
+    ],
+    "oracle_saving": [
+     0.26724664297080575,
+     0.40135718458584274
+    ],
+    "cost_ratio_to_120b": [
+     0.2784940475585039,
+     0.37641702502729574
+    ]
+   },
+   "mean_latency_s": 10.593112000000001,
+   "p95_latency_s": 37.46222499999996,
+   "latency_invalid_60s": 0,
+   "reject_rate_calls": 0.0,
+   "llm_error_rate": 0.005,
+   "no_answer_rate": 0.005,
+   "tool_success_rate": 0.995,
+   "upstream_calls": 667,
+   "upstream_ok": 667,
+   "upstream_unknown_calls": 0,
+   "mean_calls": 3.335,
+   "mean_wall_s": 10.6012205,
+   "strong_EM": 0.455,
+   "strong_cost_per_job": 0.0012563576,
+   "strong_p95_latency_s": 4.208334999999998
+  },
+  "mistral": {
+   "n_jobs": 200,
+   "EM": 0.455,
+   "F1": 0.590829407520584,
+   "S": 0.09,
+   "A": 0.09,
+   "oracle_EM": 0.545,
+   "oracle_cost_per_job": 0.0009313230249999999,
+   "oracle_saving": 0.25871183093093897,
+   "cost_per_job": 0.000386773375,
+   "cost_ratio_to_120b": 0.3078529353426126,
+   "CI95": {
+    "EM": [
+     0.385,
+     0.525
+    ],
+    "S": [
+     0.05,
+     0.13
+    ],
+    "A": [
+     0.05,
+     0.13
+    ],
+    "oracle_EM": [
+     0.47,
+     0.615
+    ],
+    "oracle_saving": [
+     0.20174789995441436,
+     0.31728262362929804
+    ],
+    "cost_ratio_to_120b": [
+     0.2815042517555798,
+     0.336944913028734
+    ]
+   },
+   "mean_latency_s": 8.244993,
+   "p95_latency_s": 15.222695,
+   "latency_invalid_60s": 0,
+   "reject_rate_calls": 0.0,
+   "llm_error_rate": 0.0,
+   "no_answer_rate": 0.0,
+   "tool_success_rate": 1.0,
+   "upstream_calls": 811,
+   "upstream_ok": 811,
+   "upstream_unknown_calls": 0,
+   "mean_calls": 4.055,
+   "mean_wall_s": 8.246831499999999,
+   "strong_EM": 0.455,
+   "strong_cost_per_job": 0.0012563576,
+   "strong_p95_latency_s": 4.208334999999998
+  },
+  "llama31": {
+   "n_jobs": 200,
+   "EM": 0.28,
+   "F1": 0.40084088134088136,
+   "S": 0.24,
+   "A": 0.065,
+   "oracle_EM": 0.52,
+   "oracle_cost_per_job": 0.0010243753,
+   "oracle_saving": 0.18464671205077288,
+   "cost_per_job": 0.00028503265,
+   "cost_ratio_to_120b": 0.22687222969001816,
+   "CI95": {
+    "EM": [
+     0.22,
+     0.34
+    ],
+    "S": [
+     0.185,
+     0.3
+    ],
+    "A": [
+     0.035,
+     0.1
+    ],
+    "oracle_EM": [
+     0.45,
+     0.59
+    ],
+    "oracle_saving": [
+     0.13128146509133365,
+     0.24107055216085424
+    ],
+    "cost_ratio_to_120b": [
+     0.20940709996342538,
+     0.24725068213304585
+    ]
+   },
+   "mean_latency_s": 1.7391719999999997,
+   "p95_latency_s": 2.183775,
+   "latency_invalid_60s": 0,
+   "reject_rate_calls": 0.0,
+   "llm_error_rate": 0.015,
+   "no_answer_rate": 0.015,
+   "tool_success_rate": 0.985,
+   "upstream_calls": 982,
+   "upstream_ok": 982,
+   "upstream_unknown_calls": 0,
+   "mean_calls": 4.91,
+   "mean_wall_s": 1.7459305,
+   "strong_EM": 0.455,
+   "strong_cost_per_job": 0.0012563576,
+   "strong_p95_latency_s": 4.208334999999998
+  }
+ },
+ "excluded_incomplete": {
+  "gemma4": {
+   "jobs_done": 152,
+   "jobs_missing": 48,
+   "no_answer": 33,
+   "no_answer_rate_best_case": 0.165,
+   "gate_d_fails_regardless": true,
+   "cost_usd": 0.15146487000000006
+  },
+  "nemotron": {
+   "jobs_done": 141,
+   "jobs_missing": 59,
+   "no_answer": 11,
+   "no_answer_rate_best_case": 0.055,
+   "gate_d_fails_regardless": true,
+   "cost_usd": 0.15238598400000009
+  }
+ },
+ "selection": {
+  "gates": {
+   "qwen4": {
+    "gates": {
+     "a_upstream_100pct": true,
+     "b_llm_error_le_2pct": true,
+     "c_reject_le_10pct": true,
+     "d_no_answer_le_5pct": true,
+     "e_tool_success_ge_90pct": true,
+     "f_cost_le_0.7x_120b": true,
+     "g_EM_ge_120b_minus_20pt": true
+    },
+    "passed": true
+   },
+   "mistral": {
+    "gates": {
+     "a_upstream_100pct": true,
+     "b_llm_error_le_2pct": true,
+     "c_reject_le_10pct": true,
+     "d_no_answer_le_5pct": true,
+     "e_tool_success_ge_90pct": true,
+     "f_cost_le_0.7x_120b": true,
+     "g_EM_ge_120b_minus_20pt": true
+    },
+    "passed": true
+   },
+   "llama31": {
+    "gates": {
+     "a_upstream_100pct": true,
+     "b_llm_error_le_2pct": true,
+     "c_reject_le_10pct": true,
+     "d_no_answer_le_5pct": true,
+     "e_tool_success_ge_90pct": true,
+     "f_cost_le_0.7x_120b": true,
+     "g_EM_ge_120b_minus_20pt": true
+    },
+    "passed": true
+   }
+  },
+  "criteria": {
+   "qwen4": {
+    "K1": 0.3322239384710214,
+    "K2": 0.49,
+    "K3": 0.095,
+    "K4": 0.3262099580565278,
+    "K5": 37.46222499999996,
+    "K6": 1.0
+   },
+   "mistral": {
+    "K1": 0.25871183093093897,
+    "K2": 0.455,
+    "K3": 0.09,
+    "K4": 0.3078529353426126,
+    "K5": 15.222695,
+    "K6": 1.0
+   },
+   "llama31": {
+    "K1": 0.18464671205077288,
+    "K2": 0.28,
+    "K3": 0.065,
+    "K4": 0.22687222969001816,
+    "K5": 2.183775,
+    "K6": 1.0
+   }
+  },
+  "normalized": {
+   "qwen4": {
+    "K1": 1.0,
+    "K2": 1.0,
+    "K3": 1.0,
+    "K4": 0.0,
+    "K5": 0.0,
+    "K6": 1.0
+   },
+   "mistral": {
+    "K1": 0.5018736337356988,
+    "K2": 0.8333333333333334,
+    "K3": 0.8333333333333331,
+    "K4": 0.1847940658174344,
+    "K5": 0.6303998616719269,
+    "K6": 1.0
+   },
+   "llama31": {
+    "K1": 0.0,
+    "K2": 0.0,
+    "K3": 0.0,
+    "K4": 1.0,
+    "K5": 1.0,
+    "K6": 1.0
+   }
+  },
+  "score": {
+   "qwen4": 0.75,
+   "mistral": 0.6578941711403993,
+   "llama31": 0.4
+  },
+  "ranking": [
+   "qwen4",
+   "mistral",
+   "llama31"
+  ],
+  "tie_break": null,
+  "chosen": "qwen4"
+ },
+ "rerun_items_1_3": {
+  "qwen4": {
+   "est_usd": 5.414429914008505,
+   "ceiling_usd": 6.768037392510631,
+   "serial_hours": 40.082531086944435,
+   "parts": {
+    "hotpotqa:val_test_original": {
+     "jobs": 800,
+     "est_usd": 0.1403926462133211,
+     "scale_20b": 1.0486764816372889
+    },
+    "hotpotqa:derived": {
+     "jobs": 969,
+     "est_usd": 0.20630926289149423,
+     "scale_20b": 1.2722782583121306
+    },
+    "hotpotqa:train": {
+     "jobs": 5000,
+     "est_usd": 0.871398632764781,
+     "scale_20b": 1.0414394508074827
+    },
+    "musique:val_test_original": {
+     "jobs": 800,
+     "est_usd": 0.5071984843602713,
+     "scale_20b": 0.9719012773616157
+    },
+    "musique:derived": {
+     "jobs": 1017,
+     "est_usd": 0.7055119057320114,
+     "scale_20b": 1.0634512520385606
+    },
+    "musique:train": {
+     "jobs": 5000,
+     "est_usd": 2.9836189820466252,
+     "scale_20b": 0.9147608091830858
+    }
+   }
+  },
+  "mistral": {
+   "est_usd": 5.254055750758735,
+   "ceiling_usd": 6.567569688448419,
+   "serial_hours": 31.13776083972222,
+   "parts": {
+    "hotpotqa:val_test_original": {
+     "jobs": 800,
+     "est_usd": 0.27558316075653744,
+     "scale_20b": 1.0486764816372889
+    },
+    "hotpotqa:derived": {
+     "jobs": 969,
+     "est_usd": 0.4049739092074661,
+     "scale_20b": 1.2722782583121306
+    },
+    "hotpotqa:train": {
+     "jobs": 5000,
+     "est_usd": 1.7105083205808096,
+     "scale_20b": 1.0414394508074827
+    },
+    "musique:val_test_original": {
+     "jobs": 800,
+     "est_usd": 0.3460415621994938,
+     "scale_20b": 0.9719012773616157
+    },
+    "musique:derived": {
+     "jobs": 1017,
+     "est_usd": 0.4813430038494223,
+     "scale_20b": 1.0634512520385606
+    },
+    "musique:train": {
+     "jobs": 5000,
+     "est_usd": 2.035605794165006,
+     "scale_20b": 0.9147608091830858
+    }
+   }
+  },
+  "llama31": {
+   "est_usd": 3.9006657444122483,
+   "ceiling_usd": 4.87583218051531,
+   "serial_hours": 6.587235481388889,
+   "parts": {
+    "hotpotqa:val_test_original": {
+     "jobs": 800,
+     "est_usd": 0.23153677701598585,
+     "scale_20b": 1.0486764816372889
+    },
+    "hotpotqa:derived": {
+     "jobs": 969,
+     "est_usd": 0.3402470363430463,
+     "scale_20b": 1.2722782583121306
+    },
+    "hotpotqa:train": {
+     "jobs": 5000,
+     "est_usd": 1.4371182278302983,
+     "scale_20b": 1.0414394508074827
+    },
+    "musique:val_test_original": {
+     "jobs": 800,
+     "est_usd": 0.22865213808356816,
+     "scale_20b": 0.9719012773616157
+    },
+    "musique:derived": {
+     "jobs": 1017,
+     "est_usd": 0.31805458940301407,
+     "scale_20b": 1.0634512520385606
+    },
+    "musique:train": {
+     "jobs": 5000,
+     "est_usd": 1.345056975736336,
+     "scale_20b": 0.9147608091830858
+    }
+   }
+  }
+ }
+}

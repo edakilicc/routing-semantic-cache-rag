@@ -1,0 +1,56 @@
+{
+  "label": "POST-HOC (test seen before; PLAN.md 6.8, pre-registered 1b86cbb)",
+  "rule": "EM >= C0 - 2 pts on val; fewest propagated errors; ties: lowest cost per question",
+  "selected": {
+    "hotpotqa_20b": null,
+    "hotpotqa_qwen4": "strong_only",
+    "musique_20b": "strong_only",
+    "musique_qwen4": "strong_only"
+  },
+  "verifier_val": {
+    "hotpotqa_20b": {
+      "n_verdicts": 512,
+      "said_same": 455,
+      "errors": 0,
+      "missing_lookups": 0,
+      "timings": {
+        "source": "p2_replay_hotpotqa_20b_val_items.csv",
+        "router_R1_mean_ms": 80.09714391012501,
+        "embed_mean_ms": 18.924880751471658
+      }
+    },
+    "hotpotqa_qwen4": {
+      "n_verdicts": 512,
+      "said_same": 455,
+      "errors": 0,
+      "missing_lookups": 0,
+      "timings": {
+        "source": "p2_replay_hotpotqa_qwen4_val_items.csv",
+        "router_R1_mean_ms": 75.79332601525856,
+        "embed_mean_ms": 17.550364810941893
+      }
+    },
+    "musique_20b": {
+      "n_verdicts": 564,
+      "said_same": 452,
+      "errors": 0,
+      "missing_lookups": 0,
+      "timings": {
+        "source": "p2_replay_musique_20b_val_items.csv",
+        "router_R1_mean_ms": 85.69933101509535,
+        "embed_mean_ms": 17.632363478406806
+      }
+    },
+    "musique_qwen4": {
+      "n_verdicts": 564,
+      "said_same": 452,
+      "errors": 0,
+      "missing_lookups": 0,
+      "timings": {
+        "source": "p2_replay_musique_qwen4_val_items.csv",
+        "router_R1_mean_ms": 86.81330840783261,
+        "embed_mean_ms": 18.136452609231103
+      }
+    }
+  }
+}

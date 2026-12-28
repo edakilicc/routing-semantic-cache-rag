@@ -1,0 +1,28 @@
+\begin{table}[t]
+\caption{Admission policies on the test stream at the locked settings (router R1). Each policy has its own validation-selected thresholds. Prop.\ = propagated errors. EM differences between policies are descriptive (no interval computed).}
+\label{tab:raca}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Pair / data & Policy & $\tau_c$ & $\tau_{adm}$ & Hit & Prop. & EM \\
+\midrule
+20b / HotpotQA & Admit all (C3) & 0.99 & -- & 0.4\% & 0 & 0.586 \\
+ & Strong-only admission & 0.99 & -- & 0.2\% & 0 & 0.586 \\
+ & RACA (C4) & 0.99 & $\infty$ & 0.2\% & 0 & 0.586 \\
+\addlinespace
+20b / MuSiQue & Admit all (C3) & 0.99 & -- & 0.2\% & 0 & 0.343 \\
+ & Strong-only admission & 0.99 & -- & 0.2\% & 0 & 0.343 \\
+ & RACA (C4) & 0.99 & $\infty$ & 0.2\% & 0 & 0.343 \\
+\addlinespace
+Qwen4 / HotpotQA & Admit all (C3) & 0.99 & -- & 0.4\% & 0 & 0.607 \\
+ & Strong-only admission & 0.99 & -- & 0.0\% & 0 & 0.607 \\
+ & RACA (C4) & 0.99 & $\infty$ & 0.0\% & 0 & 0.607 \\
+\addlinespace
+Qwen4 / MuSiQue & Admit all (C3) & 0.99 & -- & 0.2\% & 1 & 0.426 \\
+ & Strong-only admission & 0.99 & -- & 0.0\% & 0 & 0.426 \\
+ & RACA (C4) & 0.97 & 0.57 & 1.2\% & 5 & 0.426 \\
+\bottomrule
+\end{tabular}
+\end{table}

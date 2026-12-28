@@ -1,0 +1,132 @@
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights:  44%|████▎     | 45/103 [00:00<00:00, 433.11it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 777.02it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+{
+ "dataset": "hotpotqa",
+ "split": "val",
+ "test_read": false,
+ "decision": "PLAN.md 24 + 25 (C2-C4: zero false hits on val)",
+ "n_stream": 148,
+ "by_kind": {
+  "original": 90,
+  "paraphrase": 54,
+  "edit": 4
+ },
+ "EM_C0": 0.5972222222222222,
+ "tau_r_grid": [
+  0.4560255350597647,
+  0.47362951908584944,
+  0.48425882601891285,
+  0.4911239150898926,
+  0.4958101554119194,
+  0.4999337206715949,
+  0.5077146047763296,
+  0.5119584744791079,
+  0.5248561585079755,
+  0.550168460633953,
+  0.5717969050903906,
+  0.6129607623076592,
+  Infinity
+ ],
+ "tau_c_grid": [
+  0.8,
+  0.81,
+  0.82,
+  0.83,
+  0.84,
+  0.85,
+  0.86,
+  0.87,
+  0.88,
+  0.89,
+  0.9,
+  0.91,
+  0.92,
+  0.93,
+  0.94,
+  0.95,
+  0.96,
+  0.97,
+  0.98,
+  0.99
+ ],
+ "overhead_ms_mean": {
+  "embed": 23.916353379546138,
+  "router": 84.45857364701648,
+  "entity": 15.801575676517599
+ },
+ "grid_sizes": {
+  "C0": 1,
+  "small_only": 1,
+  "oracle": 1,
+  "C1": 1,
+  "C2": 40,
+  "C3": 520,
+  "C4": 3640,
+  "C5": 149,
+  "C1_sweep": 13
+ },
+ "infeasible_under_decision_25": [],
+ "runtime_s": 141.82349880001857
+}
+                                            EM        F1 cost_per_q p95_lat_s share_small  hit_rate n_false_hits propagated_errors     tau_r tau_c entity_check   tau_adm  tau_casc
+C0                                    0.597222  0.710462   0.000973  3.453595         0.0       0.0          0.0               0.0       NaN   NaN          NaN       NaN       NaN
+small_only                            0.479167   0.57006   0.000478  3.604455         1.0       0.0          0.0               0.0       NaN   NaN          NaN       NaN       NaN
+oracle                                0.611111  0.724351   0.000743   3.25793    0.466216       0.0          0.0               0.0       NaN   NaN          NaN       NaN       NaN
+C1                                    0.576389  0.683596   0.000784  3.210386    0.344595       0.0          0.0               0.0  0.511958   NaN          NaN       NaN       NaN
+C5                                    0.583333  0.689056   0.001396  6.192516    0.081081       0.0          0.0               0.0       NaN   NaN          NaN       NaN  0.622399
+C2                                    0.631944  0.742178   0.000642  3.121234         0.0  0.310811          0.0               0.0      None  0.89        False      None      None
+C2__rule_v1                           0.631944  0.742178   0.000551  3.121231         0.0  0.385135          3.0               0.0      None   0.8        False      None      None
+C2__entity_required                      0.625  0.738705   0.000684  3.356474         0.0  0.256757          0.0               0.0      None  0.84         True      None      None
+C2__min_false_hits                    0.631944  0.742178   0.000642  3.121234         0.0  0.310811          0.0               0.0      None  0.89        False      None      None
+C3                                    0.590278  0.702475   0.000529  3.235147     0.27027  0.310811          0.0               3.0  0.507715  0.89        False      None      None
+C3__rule_v1                           0.590278  0.701235   0.000413  3.235147    0.310811  0.385135          3.0               6.0  0.499934   0.8        False      None      None
+C3__entity_required                   0.583333  0.697319   0.000565  3.253321    0.277027  0.256757          0.0               3.0  0.507715  0.84         True      None      None
+C3__min_false_hits                    0.590278  0.702475   0.000529  3.235147     0.27027  0.310811          0.0               3.0  0.507715  0.89        False      None      None
+C4                                    0.583333  0.687534   0.000565  3.299186    0.277027   0.27027          0.0               1.0  0.507715  0.89        False  0.507715      None
+C4__rule_v1                           0.583333  0.691976   0.000457  3.299186    0.310811  0.344595          3.0               4.0  0.499934   0.8        False  0.499934      None
+C4__entity_required                   0.590278  0.697951   0.000593  3.254733    0.263514   0.22973          0.0               2.0  0.511958  0.84         True  0.511958      None
+C4__min_false_hits                    0.583333  0.687534   0.000565  3.299186    0.277027   0.27027          0.0               1.0  0.507715  0.89        False  0.507715      None
+C4_strong_admission                   0.597222  0.701423    0.00061  3.235148        0.25  0.236486          0.0               0.0  0.524856  0.89        False       inf      None
+C4_strong_admission__rule_v1          0.618056  0.728289   0.000533  2.947386    0.067568  0.371622          2.0               0.0  0.571797  0.82        False       inf      None
+C4_strong_admission__entity_required  0.590278  0.697951   0.000632  3.254733        0.25  0.195946          0.0               0.0  0.524856  0.84         True       inf      None
+C4_strong_admission__min_false_hits   0.597222  0.701423    0.00061  3.235148        0.25  0.236486          0.0               0.0  0.524856  0.89        False       inf      None
+C3_separate                           0.604167  0.716364   0.000533  3.081987        0.25  0.310811          0.0               3.0  0.511958  0.89        False      None      None
+C4_separate                           0.597222  0.701423   0.000566  3.235147    0.256757  0.277027          0.0               1.0  0.511958  0.89        False  0.511958      None
+random_same_share_as_C1               0.556451       NaN   0.000802  3.510302    0.344595       NaN          NaN               NaN       NaN   NaN          NaN       NaN       NaN
+                                        routing  cache_false_hit  error_propagation  strong_entry_reuse  net_em_points_total
+C0                                     0.000000              0.0           0.000000            0.000000             0.000000
+small_only                           -11.805556              0.0           0.000000            0.000000           -11.805556
+oracle                                 1.388889              0.0           0.000000            0.000000             1.388889
+C1                                    -2.083333              0.0           0.000000            0.000000            -2.083333
+C5                                    -1.388889              0.0           0.000000            0.000000            -1.388889
+C2                                     0.000000              0.0           0.000000            3.472222             3.472222
+C2__rule_v1                            0.000000              0.0           0.000000            3.472222             3.472222
+C2__entity_required                    0.000000              0.0           0.000000            2.777778             2.777778
+C2__min_false_hits                     0.000000              0.0           0.000000            3.472222             3.472222
+C3                                    -3.472222              0.0           2.083333            0.694444            -0.694444
+C3__rule_v1                           -2.777778              0.0           1.388889            0.694444            -0.694444
+C3__entity_required                   -2.777778              0.0           1.388889            0.000000            -1.388889
+C3__min_false_hits                    -3.472222              0.0           2.083333            0.694444            -0.694444
+C4                                    -3.472222              0.0           1.388889            0.694444            -1.388889
+C4__rule_v1                           -2.777778              0.0           0.694444            0.694444            -1.388889
+C4__entity_required                   -1.388889              0.0           0.694444            0.000000            -0.694444
+C4__min_false_hits                    -3.472222              0.0           1.388889            0.694444            -1.388889
+C4_strong_admission                   -1.388889              0.0           0.000000            1.388889             0.000000
+C4_strong_admission__rule_v1           0.000000              0.0           0.000000            2.083333             2.083333
+C4_strong_admission__entity_required  -1.388889              0.0           0.000000            0.694444            -0.694444
+C4_strong_admission__min_false_hits   -1.388889              0.0           0.000000            1.388889             0.000000
+C3_separate                           -2.083333              0.0           2.083333            0.694444             0.694444
+C4_separate                           -2.083333              0.0           1.388889            0.694444             0.000000
+    B_factor  L_factor  B_usd_per_q       L_s config     tau_r  tau_c entity_check  tau_adm  tau_casc        EM  cost_per_q  p95_lat_s  share_small  hit_rate  n_false_hits
+0       0.50       0.8     0.000487  2.762876    NaN       NaN    NaN          NaN      NaN       NaN       NaN         NaN        NaN          NaN       NaN           NaN
+1       0.50       1.0     0.000487  3.453595     C3  0.511958    0.8        False      NaN       NaN  0.611111    0.000456   3.081987     0.229730  0.385135           3.0
+2       0.50       inf     0.000487       inf     C3  0.511958    0.8        False      NaN       NaN  0.611111    0.000456   3.081987     0.229730  0.385135           3.0
+3       0.70       0.8     0.000681  2.762876    NaN       NaN    NaN          NaN      NaN       NaN       NaN         NaN        NaN          NaN       NaN           NaN
+4       0.70       1.0     0.000681  3.453595     C3  0.571797    0.8        False      NaN       NaN  0.631944    0.000513   2.947387     0.060811  0.385135           3.0
+5       0.70       inf     0.000681       inf     C3  0.571797    0.8        False      NaN       NaN  0.631944    0.000513   2.947387     0.060811  0.385135           3.0
+6       0.85       0.8     0.000827  2.762876    NaN       NaN    NaN          NaN      NaN       NaN       NaN         NaN        NaN          NaN       NaN           NaN
+7       0.85       1.0     0.000827  3.453595     C3  0.571797    0.8        False      NaN       NaN  0.631944    0.000513   2.947387     0.060811  0.385135           3.0
+8       0.85       inf     0.000827       inf     C3  0.571797    0.8        False      NaN       NaN  0.631944    0.000513   2.947387     0.060811  0.385135           3.0
+9       1.00       0.8     0.000973  2.762876    NaN       NaN    NaN          NaN      NaN       NaN       NaN         NaN        NaN          NaN       NaN           NaN
+10      1.00       1.0     0.000973  3.453595     C3  0.571797    0.8        False      NaN       NaN  0.631944    0.000513   2.947387     0.060811  0.385135           3.0
+11      1.00       inf     0.000973       inf     C3  0.571797    0.8        False      NaN       NaN  0.631944    0.000513   2.947387     0.060811  0.385135           3.0

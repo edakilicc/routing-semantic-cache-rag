@@ -1,0 +1,26 @@
+\begin{table}[t]
+\caption{Post-hoc: verified routed cache on the test streams (seen before this analysis was defined), gpt-oss-120b + gpt-oss-20b. Router R1 at its locked $\tau_r$; all cache rows use $\tau_c = 0.90$, the entity check off and the gpt-oss-20b verifier. Strong-only admission is RACA with $\tau_{adm} = \infty$; the RACA row uses $\tau_{adm} = \tau_r$; Cache + verifier has no router. Cost in \% of C0 and P95 in s, verifier included. Router and embedding times are those recorded in the main test run, verifier times come from the logged verifier calls, and cache lookup times are re-measured. Prop.\ = propagated errors; Edit FH = edits answered from the cache. EM differences between admit-all and RACA are descriptive (no interval computed). $^\dagger$Selected on validation; on HotpotQA no rule met the validation EM tolerance.}
+\label{tab:vrc}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Data & Configuration & EM & Cost & P95 & Prop. & Edit FH \\
+\midrule
+HotpotQA & Strong only (C0) & 0.587 & 100\% & 4.3 & -- & -- \\
+ & Router only (C1) & 0.572 & 66\% & 3.9 & -- & -- \\
+ & Cache + verifier & 0.607 & 64\% & 4.2 & -- & 19/112 \\
+ & Router + strong-only adm. & 0.582 & 55\% & 3.8 & 0 & 1/112 \\
+ & Router + RACA ($\tau_r$) & 0.590 & 47\% & 3.8 & 82 & 19/112 \\
+ & Router + admit all & 0.594 & 44\% & 3.8 & 108 & 19/112 \\
+\addlinespace
+MuSiQue & Strong only (C0) & 0.351 & 100\% & 4.9 & -- & -- \\
+ & Router only (C1) & 0.342 & 92\% & 5.1 & -- & -- \\
+ & Cache + verifier & 0.353 & 67\% & 5.0 & -- & 12/155 \\
+ & Router + strong-only adm.$^\dagger$ & 0.334 & 65\% & 5.1 & 0 & 12/155 \\
+ & Router + RACA ($\tau_r$) & 0.335 & 63\% & 5.1 & 23 & 13/155 \\
+ & Router + admit all & 0.336 & 62\% & 5.1 & 35 & 12/155 \\
+\bottomrule
+\end{tabular}
+\end{table}

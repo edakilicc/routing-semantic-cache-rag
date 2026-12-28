@@ -1,0 +1,186 @@
+{
+  "dataset": "musique",
+  "test_split_read": false,
+  "decision": "PLAN.md 20",
+  "cv_grid": [
+    {
+      "variant": "A",
+      "C": 0.01,
+      "cv_auc_mean": 0.7521442495126707,
+      "cv_auc_sd": 0.163932464519407
+    },
+    {
+      "variant": "A",
+      "C": 0.1,
+      "cv_auc_mean": 0.7394346978557504,
+      "cv_auc_sd": 0.1659698461746253
+    },
+    {
+      "variant": "A",
+      "C": 1.0,
+      "cv_auc_mean": 0.7476023391812866,
+      "cv_auc_sd": 0.16002659904146146
+    },
+    {
+      "variant": "A",
+      "C": 10.0,
+      "cv_auc_mean": 0.7251267056530214,
+      "cv_auc_sd": 0.15223229798179633
+    },
+    {
+      "variant": "A",
+      "C": 100.0,
+      "cv_auc_mean": 0.7198245614035088,
+      "cv_auc_sd": 0.1488248446973433
+    },
+    {
+      "variant": "B",
+      "C": 0.01,
+      "cv_auc_mean": 0.7465886939571151,
+      "cv_auc_sd": 0.16249261754768438
+    },
+    {
+      "variant": "B",
+      "C": 0.1,
+      "cv_auc_mean": 0.7407797270955166,
+      "cv_auc_sd": 0.1767881985834063
+    },
+    {
+      "variant": "B",
+      "C": 1.0,
+      "cv_auc_mean": 0.7378362573099415,
+      "cv_auc_sd": 0.160609532572614
+    },
+    {
+      "variant": "B",
+      "C": 10.0,
+      "cv_auc_mean": 0.7013060428849902,
+      "cv_auc_sd": 0.1261803716640692
+    },
+    {
+      "variant": "B",
+      "C": 100.0,
+      "cv_auc_mean": 0.679083820662768,
+      "cv_auc_sd": 0.11076538326327649
+    }
+  ],
+  "cv_reference_embedding_only": [
+    {
+      "variant": "embedding_only (decision 19)",
+      "C": 0.01,
+      "cv_auc_mean": 0.5996101364522417,
+      "cv_auc_sd": 0.15456461054447507
+    },
+    {
+      "variant": "embedding_only (decision 19)",
+      "C": 0.1,
+      "cv_auc_mean": 0.5940545808966862,
+      "cv_auc_sd": 0.15152544700360404
+    },
+    {
+      "variant": "embedding_only (decision 19)",
+      "C": 1.0,
+      "cv_auc_mean": 0.5549122807017545,
+      "cv_auc_sd": 0.117901024900123
+    },
+    {
+      "variant": "embedding_only (decision 19)",
+      "C": 10.0,
+      "cv_auc_mean": 0.5052436647173489,
+      "cv_auc_sd": 0.11209711613053491
+    },
+    {
+      "variant": "embedding_only (decision 19)",
+      "C": 100.0,
+      "cv_auc_mean": 0.47107212475633525,
+      "cv_auc_sd": 0.07983372195721916
+    }
+  ],
+  "chosen": {
+    "variant": "A",
+    "C": 0.01,
+    "cv_auc_mean": 0.7521442495126707
+  },
+  "val_AUC_CI": [
+    0.5423376623376623,
+    0.4135645079041306,
+    0.6664782362916901
+  ],
+  "val_brier": 0.26419270078810914,
+  "val_p_hat_range": [
+    0.0648716476892351,
+    0.6050758198569124
+  ],
+  "val_calibration": [
+    {
+      "bin": "0.065-0.117",
+      "n": 18,
+      "mean_p_hat": 0.0923049084363658,
+      "frac_small_correct": 0.5
+    },
+    {
+      "bin": "0.118-0.168",
+      "n": 18,
+      "mean_p_hat": 0.14029381006260266,
+      "frac_small_correct": 0.2222222222222222
+    },
+    {
+      "bin": "0.168-0.229",
+      "n": 18,
+      "mean_p_hat": 0.19264631997423318,
+      "frac_small_correct": 0.2777777777777778
+    },
+    {
+      "bin": "0.234-0.371",
+      "n": 18,
+      "mean_p_hat": 0.3140442900545071,
+      "frac_small_correct": 0.5
+    },
+    {
+      "bin": "0.372-0.605",
+      "n": 18,
+      "mean_p_hat": 0.45520687487951655,
+      "frac_small_correct": 0.4444444444444444
+    }
+  ],
+  "router_overhead_ms_mean": 77.86123999918345,
+  "chosen_tau": {
+    "router": "learned_v2",
+    "tau": 0.14040352009850135,
+    "share_small": 0.7,
+    "EM": 0.4111111111111111,
+    "F1": 0.47693121693121693,
+    "cost_usd": 0.08932253999999999,
+    "mean_latency_s": 2.4055922222222224
+  },
+  "references_val": {
+    "strong_only": {
+      "share_small": 0.0,
+      "EM": 0.4222222222222222,
+      "F1": 0.49560846560846555,
+      "cost_usd": 0.13624036,
+      "mean_latency_s": 2.493391111111111
+    },
+    "small_only": {
+      "share_small": 1.0,
+      "EM": 0.3888888888888889,
+      "F1": 0.4639682539682539,
+      "cost_usd": 0.06582793,
+      "mean_latency_s": 2.2100337078651684
+    },
+    "oracle": {
+      "share_small": 0.3888888888888889,
+      "EM": 0.5222222222222223,
+      "F1": 0.59005291005291,
+      "cost_usd": 0.11232733,
+      "mean_latency_s": 2.402448888888889
+    },
+    "random_same_share": {
+      "share_small": 0.6999999999999998,
+      "EM": 0.3980388888888889,
+      "F1": 0.47312518518518515,
+      "cost_usd": 0.08702184915500001,
+      "mean_latency_s": 2.2963362359176025
+    }
+  }
+}

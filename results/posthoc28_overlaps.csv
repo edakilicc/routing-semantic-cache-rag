@@ -1,0 +1,9 @@
+dataset,config,class,entry_model,source_status,n
+hotpotqa,C2,strong_entry_reuse,strong,kaynakta güçlü model yanlış (C0 kaynakta da yanlış),6
+hotpotqa,C3,strong_entry_reuse,strong,kaynakta güçlü model yanlış (C0 kaynakta da yanlış),6
+hotpotqa,C4,strong_entry_reuse,strong,kaynakta güçlü model yanlış (C0 kaynakta da yanlış),6
+hotpotqa,C4_strong_admission,strong_entry_reuse,strong,kaynakta güçlü model yanlış (C0 kaynakta da yanlış),6
+hotpotqa,C3,error_propagation,small,"kaynak öğe de routing kaybı (küçük yanlış, güçlü doğru)",5
+hotpotqa,C4,error_propagation,small,"kaynak öğe de routing kaybı (küçük yanlış, güçlü doğru)",2
+musique,C3,error_propagation,small,"kaynak öğe de routing kaybı (küçük yanlış, güçlü doğru)",1
+musique,C4,error_propagation,small,"kaynak öğe de routing kaybı (küçük yanlış, güçlü doğru)",1

@@ -1,0 +1,259 @@
+{
+  "pilot_log": "logs/musique_trial.jsonl",
+  "formats": [
+    "json_text"
+  ],
+  "modes": [
+    "hybrid"
+  ],
+  "quality": {
+    "gpt-oss-120b": {
+      "n": 20,
+      "EM": [
+        0.4,
+        0.2,
+        0.6
+      ],
+      "F1": [
+        0.445,
+        0.24500000000000002,
+        0.65
+      ],
+      "sp_recall": [
+        0.5375,
+        0.4041666666666666,
+        0.675
+      ]
+    },
+    "gpt-oss-20b": {
+      "n": 20,
+      "EM": [
+        0.25,
+        0.1,
+        0.45
+      ],
+      "F1": [
+        0.39499999999999996,
+        0.20833333333333331,
+        0.5900416666666665
+      ],
+      "sp_recall": [
+        0.5708333333333333,
+        0.4416666666666667,
+        0.7083333333333333
+      ]
+    }
+  },
+  "strong_minus_small": {
+    "em": {
+      "n_pairs": 20,
+      "mean_CI": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "a_better": 3,
+      "b_better": 0,
+      "tie": 17
+    },
+    "f1": {
+      "n_pairs": 20,
+      "mean_CI": [
+        0.05000000000000001,
+        -0.09166666666666665,
+        0.2
+      ],
+      "a_better": 4,
+      "b_better": 2,
+      "tie": 14
+    },
+    "sp_recall": {
+      "n_pairs": 20,
+      "mean_CI": [
+        -0.033333333333333326,
+        -0.19166666666666665,
+        0.13333333333333336
+      ],
+      "a_better": 5,
+      "b_better": 7,
+      "tie": 8
+    }
+  },
+  "by_qtype": [
+    {
+      "model": "gpt-oss-120b",
+      "qtype": "2hop",
+      "n": 13,
+      "EM": 0.5384615384615384,
+      "EM_lo": 0.3057692307692309,
+      "EM_hi": 0.7692307692307693,
+      "F1": 0.5769230769230769,
+      "F1_lo": 0.3076923076923077,
+      "F1_hi": 0.8461538461538461
+    },
+    {
+      "model": "gpt-oss-120b",
+      "qtype": "3hop1",
+      "n": 5,
+      "EM": 0.2,
+      "EM_lo": 0.0,
+      "EM_hi": 0.6,
+      "F1": 0.2,
+      "F1_lo": 0.0,
+      "F1_hi": 0.6
+    },
+    {
+      "model": "gpt-oss-120b",
+      "qtype": "3hop2",
+      "n": 1,
+      "EM": 0.0,
+      "EM_lo": 0.0,
+      "EM_hi": 0.0,
+      "F1": 0.0,
+      "F1_lo": 0.0,
+      "F1_hi": 0.0
+    },
+    {
+      "model": "gpt-oss-120b",
+      "qtype": "4hop2",
+      "n": 1,
+      "EM": 0.0,
+      "EM_lo": 0.0,
+      "EM_hi": 0.0,
+      "F1": 0.4,
+      "F1_lo": 0.4,
+      "F1_hi": 0.4
+    },
+    {
+      "model": "gpt-oss-20b",
+      "qtype": "2hop",
+      "n": 13,
+      "EM": 0.38461538461538464,
+      "EM_lo": 0.15384615384615385,
+      "EM_hi": 0.6923076923076923,
+      "F1": 0.5256410256410257,
+      "F1_lo": 0.28205128205128205,
+      "F1_hi": 0.769230769230769
+    },
+    {
+      "model": "gpt-oss-20b",
+      "qtype": "3hop1",
+      "n": 5,
+      "EM": 0.0,
+      "EM_lo": 0.0,
+      "EM_hi": 0.0,
+      "F1": 0.13333333333333333,
+      "F1_lo": 0.0,
+      "F1_hi": 0.4
+    },
+    {
+      "model": "gpt-oss-20b",
+      "qtype": "3hop2",
+      "n": 1,
+      "EM": 0.0,
+      "EM_lo": 0.0,
+      "EM_hi": 0.0,
+      "F1": 0.0,
+      "F1_lo": 0.0,
+      "F1_hi": 0.0
+    },
+    {
+      "model": "gpt-oss-20b",
+      "qtype": "4hop2",
+      "n": 1,
+      "EM": 0.0,
+      "EM_lo": 0.0,
+      "EM_hi": 0.0,
+      "F1": 0.4,
+      "F1_lo": 0.4,
+      "F1_hi": 0.4
+    }
+  ],
+  "rejections": {
+    "gpt-oss-120b": {
+      "n_questions": 20,
+      "llm_calls": 70,
+      "rejected_calls": 2,
+      "rejected_per_call": 0.02857142857142857,
+      "q_with_rejection": 2,
+      "error_types": {
+        "tool_name_invalid": 2
+      },
+      "next_accepted_step_after_rejection": {
+        "finish": 2
+      },
+      "with_rejection": {
+        "n": 2,
+        "EM": 0.0,
+        "F1": 0.0,
+        "mean_searches": 2.0,
+        "mean_llm_calls": 4.0,
+        "no_answer": 0,
+        "other_model_F1_same_q": 0.0
+      },
+      "without_rejection": {
+        "n": 18,
+        "EM": 0.4444444444444444,
+        "F1": 0.49444444444444446,
+        "mean_searches": 2.4444444444444446,
+        "mean_llm_calls": 3.4444444444444446,
+        "no_answer": 0,
+        "other_model_F1_same_q": 0.4388888888888889
+      },
+      "by_n_rejections": {
+        "0": {
+          "n": 18,
+          "F1": 0.49444444444444446,
+          "no_answer": 0
+        },
+        "1": {
+          "n": 2,
+          "F1": 0.0,
+          "no_answer": 0
+        }
+      },
+      "estimated_input_token_share": 0.033401071494550155
+    },
+    "gpt-oss-20b": {
+      "n_questions": 20,
+      "llm_calls": 71,
+      "rejected_calls": 0,
+      "rejected_per_call": 0.0,
+      "q_with_rejection": 0,
+      "error_types": {},
+      "next_accepted_step_after_rejection": {},
+      "with_rejection": null,
+      "without_rejection": {
+        "n": 20,
+        "EM": 0.25,
+        "F1": 0.39499999999999996,
+        "mean_searches": 2.55,
+        "mean_llm_calls": 3.55,
+        "no_answer": 0,
+        "other_model_F1_same_q": 0.445
+      },
+      "by_n_rejections": {
+        "0": {
+          "n": 20,
+          "F1": 0.39499999999999996,
+          "no_answer": 0
+        }
+      },
+      "estimated_input_token_share": 0.0
+    }
+  },
+  "cost": {
+    "gpt-oss-120b": {
+      "mean_cost_per_q_usd": 0.001362534,
+      "projected_300q_usd": 0.4087602,
+      "mean_latency_s": 2.0922449999999997
+    },
+    "gpt-oss-20b": {
+      "mean_cost_per_q_usd": 0.0007470445,
+      "projected_300q_usd": 0.22411335000000002,
+      "mean_latency_s": 2.635785
+    },
+    "projected_300q_both_models_usd": 0.63287355
+  },
+  "strong_minus_small_note": "a=gpt-oss-120b, b=gpt-oss-20b"
+}

@@ -1,0 +1,10 @@
+subset,mode,n_questions,recall@3,ci95_low,ci95_high,all_found@3
+all,bm25,50,0.67,0.59,0.75,0.4
+all,dense,50,0.73,0.65,0.8002,0.48
+all,hybrid,50,0.7,0.63,0.77,0.4
+bridge,bm25,42,0.6548,0.5595,0.7381,0.381
+bridge,dense,42,0.7143,0.631,0.7976,0.4524
+bridge,hybrid,42,0.6905,0.619,0.7619,0.381
+comparison,bm25,8,0.75,0.5625,0.9375,0.5
+comparison,dense,8,0.8125,0.625,0.9375,0.625
+comparison,hybrid,8,0.75,0.5625,0.9375,0.5

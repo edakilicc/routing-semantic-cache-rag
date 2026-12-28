@@ -1,0 +1,20 @@
+{
+  "dataset": "musique",
+  "pair": "qwen4",
+  "label": "POST-HOC",
+  "parts": [
+    "e"
+  ],
+  "verifier_val": {
+    "n_verdicts": 564,
+    "said_same": 452,
+    "errors": 0,
+    "missing_lookups": 0
+  },
+  "verifier_test": {
+    "n_verdicts": 984,
+    "said_same": 801,
+    "errors": 0,
+    "missing_lookups": 0
+  }
+}

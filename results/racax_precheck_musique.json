@@ -1,0 +1,64 @@
+{
+  "dataset": "musique",
+  "val_items": {
+    "original": 300,
+    "paraphrase": 291,
+    "edit": 99
+  },
+  "missing_M": 0,
+  "empty_answers": {
+    "S": 0,
+    "L": 3,
+    "M": 3
+  },
+  "invalid_latency": {
+    "S": 0,
+    "L": 0,
+    "M": 0
+  },
+  "train": {
+    "S": 5000,
+    "M": 5000,
+    "common": 5000
+  },
+  "rows": {
+    "B0": {
+      "EM": 0.3587,
+      "cost_pct": 100.0,
+      "propagated": 0,
+      "equals_stored": true
+    },
+    "B1": {
+      "EM": 0.3486,
+      "cost_pct": 91.6,
+      "propagated": 0,
+      "equals_stored": true
+    },
+    "B2": {
+      "EM": 0.3723,
+      "cost_pct": 68.3,
+      "propagated": 0,
+      "equals_stored": true
+    },
+    "B5": {
+      "EM": 0.3503,
+      "cost_pct": 62.2,
+      "propagated": 41,
+      "equals_stored": true
+    },
+    "B4": {
+      "EM": 0.357,
+      "cost_pct": 65.0,
+      "propagated": 21,
+      "equals_stored": true
+    },
+    "B3": {
+      "EM": 0.3553,
+      "cost_pct": 66.8,
+      "propagated": 0,
+      "equals_stored": true
+    }
+  },
+  "verifier_missing": 0,
+  "all_rows_reproduced": true
+}

@@ -1,0 +1,31 @@
+{
+  "label": "synthetic benchmark (random vectors), lookup only, no embedding",
+  "dim": 384,
+  "seed": 42,
+  "warmup": 20,
+  "tau_c": 0.9,
+  "entity_check": false,
+  "numpy": "2.4.6",
+  "python": "3.11.18",
+  "machine": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "results": {
+    "1000": {
+      "median_ms": 0.11524999717948958,
+      "p95_ms": 0.2674349969311151,
+      "mean_ms": 0.13867200039385352,
+      "n_queries": 200
+    },
+    "10000": {
+      "median_ms": 1.3659499963978305,
+      "p95_ms": 1.9654000025184357,
+      "mean_ms": 1.4222579999477603,
+      "n_queries": 200
+    },
+    "100000": {
+      "median_ms": 22.266150001087226,
+      "p95_ms": 25.484394999512002,
+      "mean_ms": 22.276760999957332,
+      "n_queries": 200
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+ "window_utc": [
+  "2026-12-16T19:00:00",
+  "2026-12-16T19:50:00"
+ ],
+ "jobs_total": 1938,
+ "affected_jobs": 1256,
+ "control_jobs": 300,
+ "seed": 42,
+ "ids_match_all": true,
+ "ids_mismatch": 0,
+ "affected": {
+  "jobs_with_search": 1254,
+  "per_search_ms_logged_median": 205.28,
+  "per_search_ms_remeasured_median": 37.41,
+  "paired_diff_median_ms": -164.79,
+  "paired_diff_median_ci95": [
+   -170.92,
+   -159.97
+  ],
+  "job_latency_ms_logged_mean": 2366.5,
+  "job_latency_ms_remeasured_mean": 1973.5
+ },
+ "control": {
+  "jobs_with_search": 300,
+  "per_search_ms_logged_median": 67.96,
+  "per_search_ms_remeasured_median": 38.15,
+  "paired_diff_median_ms": -24.66,
+  "paired_diff_median_ci95": [
+   -27.85,
+   -22.42
+  ],
+  "job_latency_ms_logged_mean": 1924.5,
+  "job_latency_ms_remeasured_mean": 1838.4
+ }
+}

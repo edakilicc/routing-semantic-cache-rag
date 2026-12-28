@@ -1,0 +1,85 @@
+{
+ "source": "HotpotQA(split='train')",
+ "source_questions": 90447,
+ "level_filter": "hard",
+ "pool": 15661,
+ "excluded_logged_or_sampled": 0,
+ "seed": 42,
+ "near_duplicate_cos": 0.95,
+ "reference_texts": 2449,
+ "stratum": "type",
+ "quotas": {
+  "comparison": 1019,
+  "bridge": 3981
+ },
+ "skipped_near_duplicates": {},
+ "n": 5000,
+ "parts": {
+  "hotpotqa_p2t1": {
+   "phase2_train_part": 1,
+   "of": 6,
+   "questions": 834,
+   "qtype": {
+    "bridge": 664,
+    "comparison": 170
+   },
+   "corpus_paragraphs": 8157,
+   "questions_lt2_support": 0
+  },
+  "hotpotqa_p2t2": {
+   "phase2_train_part": 2,
+   "of": 6,
+   "questions": 834,
+   "qtype": {
+    "bridge": 664,
+    "comparison": 170
+   },
+   "corpus_paragraphs": 8233,
+   "questions_lt2_support": 0
+  },
+  "hotpotqa_p2t3": {
+   "phase2_train_part": 3,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "bridge": 664,
+    "comparison": 169
+   },
+   "corpus_paragraphs": 8194,
+   "questions_lt2_support": 0
+  },
+  "hotpotqa_p2t4": {
+   "phase2_train_part": 4,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "bridge": 663,
+    "comparison": 170
+   },
+   "corpus_paragraphs": 8199,
+   "questions_lt2_support": 0
+  },
+  "hotpotqa_p2t5": {
+   "phase2_train_part": 5,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "bridge": 663,
+    "comparison": 170
+   },
+   "corpus_paragraphs": 8143,
+   "questions_lt2_support": 0
+  },
+  "hotpotqa_p2t6": {
+   "phase2_train_part": 6,
+   "of": 6,
+   "questions": 833,
+   "qtype": {
+    "bridge": 663,
+    "comparison": 170
+   },
+   "corpus_paragraphs": 8185,
+   "questions_lt2_support": 0
+  }
+ }
+}

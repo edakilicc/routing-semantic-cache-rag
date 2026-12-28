@@ -1,0 +1,9 @@
+dataset,config,lookups,hits,version_candidates_rejected,version_lookups_ended_miss,group_candidates_rejected,group_lookups_ended_miss,entity_candidates_rejected,entity_lookups_ended_miss
+hotpotqa,C2,312,106,0,0,0,0,0,0
+hotpotqa,C3,312,106,0,0,0,0,0,0
+hotpotqa,C4,312,97,0,0,0,0,0,0
+hotpotqa,C4_strong_admission,312,90,0,0,0,0,0,0
+musique,C2,148,8,0,0,0,0,3,3
+musique,C3,148,8,0,0,0,0,3,3
+musique,C4,148,8,0,0,0,0,3,3
+musique,C4_strong_admission,148,2,0,0,0,0,0,0

@@ -1,0 +1,86 @@
+{
+ "seed": 42,
+ "control_rule_ms": 5.0,
+ "datasets": {
+  "hotpotqa_p2": {
+   "jobs": 1769,
+   "control_jobs": 300,
+   "minutes": 2.7,
+   "ids_mismatch": 0,
+   "jobs_without_search": 5,
+   "latency_invalid_60s": 0,
+   "control": {
+    "per_search_ms_1712_median": 39.56,
+    "per_search_ms_now_median": 37.63,
+    "paired_diff_median_ms": -1.74,
+    "drift": false
+   },
+   "groups": {
+    "p2_e1full_qwen4_cache_eval_hotpotqa_p2|test": {
+     "jobs": 604,
+     "per_search_ms_logged_median": 48.69,
+     "per_search_ms_remeasured_median": 37.82,
+     "paired_diff_median_ms": -11.06
+    },
+    "p2_e1full_qwen4_cache_eval_hotpotqa_p2|val": {
+     "jobs": 365,
+     "per_search_ms_logged_median": 48.5,
+     "per_search_ms_remeasured_median": 36.85,
+     "paired_diff_median_ms": -10.53
+    },
+    "p2_e1full_qwen4_main_hotpotqa_p2|test": {
+     "jobs": 500,
+     "per_search_ms_logged_median": 45.58,
+     "per_search_ms_remeasured_median": 36.76,
+     "paired_diff_median_ms": -7.74
+    },
+    "p2_e1full_qwen4_main_hotpotqa_p2|val": {
+     "jobs": 300,
+     "per_search_ms_logged_median": 45.15,
+     "per_search_ms_remeasured_median": 36.16,
+     "paired_diff_median_ms": -7.94
+    }
+   }
+  },
+  "musique_p2": {
+   "jobs": 1817,
+   "control_jobs": 300,
+   "minutes": 5.0,
+   "ids_mismatch": 0,
+   "jobs_without_search": 2,
+   "latency_invalid_60s": 0,
+   "control": {
+    "per_search_ms_1712_median": 44.49,
+    "per_search_ms_now_median": 42.64,
+    "paired_diff_median_ms": -0.67,
+    "drift": false
+   },
+   "groups": {
+    "p2_e1full_qwen4_cache_eval_musique_p2|test": {
+     "jobs": 627,
+     "per_search_ms_logged_median": 66.13,
+     "per_search_ms_remeasured_median": 46.4,
+     "paired_diff_median_ms": -19.47
+    },
+    "p2_e1full_qwen4_cache_eval_musique_p2|val": {
+     "jobs": 390,
+     "per_search_ms_logged_median": 65.28,
+     "per_search_ms_remeasured_median": 46.19,
+     "paired_diff_median_ms": -19.54
+    },
+    "p2_e1full_qwen4_main_musique_p2|test": {
+     "jobs": 500,
+     "per_search_ms_logged_median": 44.4,
+     "per_search_ms_remeasured_median": 45.17,
+     "paired_diff_median_ms": 0.89
+    },
+    "p2_e1full_qwen4_main_musique_p2|val": {
+     "jobs": 300,
+     "per_search_ms_logged_median": 43.15,
+     "per_search_ms_remeasured_median": 45.48,
+     "paired_diff_median_ms": 0.72
+    }
+   }
+  }
+ }
+}

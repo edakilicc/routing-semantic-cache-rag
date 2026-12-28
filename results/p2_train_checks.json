@@ -1,0 +1,16 @@
+{
+ "hotpotqa": {
+  "train_questions": 5000,
+  "unique_qids": 5000,
+  "qid_overlap_heldout_or_logged": 0,
+  "max_cos_to_phase1_phase2_texts": 0.9116,
+  "pairs_ge_0.95": 0
+ },
+ "musique": {
+  "train_questions": 5000,
+  "unique_qids": 5000,
+  "qid_overlap_heldout_or_logged": 0,
+  "max_cos_to_phase1_phase2_texts": 0.9086,
+  "pairs_ge_0.95": 0
+ }
+}

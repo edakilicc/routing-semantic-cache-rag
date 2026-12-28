@@ -1,0 +1,38 @@
+{
+ "hotpotqa": {
+  "dataset": "hotpotqa_p2",
+  "n_questions": 800,
+  "splits": {
+   "val": 300,
+   "test": 500
+  },
+  "qid_overlap_phase1": 0,
+  "same_text_as_phase1": [],
+  "same_text_val_test": [],
+  "max_cos_to_phase1": 0.7437745332717896,
+  "pairs_cos_ge_0.95_phase1": [],
+  "max_cos_val_test": 0.7010863423347473,
+  "pairs_cos_ge_0.95_val_test": [],
+  "missing_gold_support_docs": 0,
+  "corpus_paragraphs": 7868,
+  "paragraphs_shared_with_phase1_corpus": 113
+ },
+ "musique": {
+  "dataset": "musique_p2",
+  "n_questions": 800,
+  "splits": {
+   "val": 300,
+   "test": 500
+  },
+  "qid_overlap_phase1": 0,
+  "same_text_as_phase1": [],
+  "same_text_val_test": [],
+  "max_cos_to_phase1": 0.9486116170883179,
+  "pairs_cos_ge_0.95_phase1": [],
+  "max_cos_val_test": 0.9465023279190063,
+  "pairs_cos_ge_0.95_val_test": [],
+  "missing_gold_support_docs": 0,
+  "corpus_paragraphs": 9833,
+  "paragraphs_shared_with_phase1_corpus": 2002
+ }
+}

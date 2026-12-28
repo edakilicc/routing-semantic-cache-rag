@@ -1,0 +1,34 @@
+{
+ "endpoint": {
+  "provider_name": "PrimeIntellect",
+  "tag": "primeintellect/fast",
+  "quantization": "fp8",
+  "throughput_last_30m": {
+   "p50": 209,
+   "p75": 148,
+   "p90": 101,
+   "p99": 38.33
+  },
+  "latency_last_30m": {
+   "p50": 300,
+   "p75": 387,
+   "p90": 701,
+   "p99": 1694.8999999999992
+  },
+  "pricing": {
+   "prompt": "0.00000012",
+   "completion": "0.00000072",
+   "input_cache_read": "0.000000006",
+   "discount": 0
+  }
+ },
+ "rule": "C1: no errors, lowest mean LLM time over the same 5 questions",
+ "mean_llm_s": {
+  "primeintellect/fast": 2.73,
+  "coreweave/bf16": 3.17,
+  "pearl-research/fp8": 5.07
+ },
+ "setting": "off",
+ "c5_estimate_usd": 0.7144872756,
+ "left_before_c5_usd": 1.7111558759999999
+}

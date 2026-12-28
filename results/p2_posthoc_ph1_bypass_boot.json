@@ -1,0 +1,272 @@
+{
+  "label": "POST-HOC (reporting only): paired cluster bootstrap over question groups, C4 (tau_adm = tau_r) - C3 at tau_c = 0.90, 20b pair, test stream; PH1 settings unchanged",
+  "n_boot": 2000,
+  "seed": 42,
+  "share": "propagated errors / cache hits",
+  "results": {
+    "hotpotqa_R1_noent": {
+      "C3_prop": 108,
+      "C3_hits": 462,
+      "C4_prop": 82,
+      "C4_hits": 418,
+      "diff_prop": -26,
+      "diff_prop_ci95": [
+        -41.0,
+        -14.0
+      ],
+      "C3_share": 0.23376623376623376,
+      "C4_share": 0.19617224880382775,
+      "diff_share": -0.03759398496240601,
+      "diff_share_ci95": [
+        -0.06675687963316246,
+        -0.015068595387927358
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1104,
+      "n_groups": 612
+    },
+    "hotpotqa_R2_noent": {
+      "C3_prop": 83,
+      "C3_hits": 462,
+      "C4_prop": 55,
+      "C4_hits": 413,
+      "diff_prop": -28,
+      "diff_prop_ci95": [
+        -42.0,
+        -15.0
+      ],
+      "C3_share": 0.17965367965367965,
+      "C4_share": 0.13317191283292978,
+      "diff_share": -0.046481766820749865,
+      "diff_share_ci95": [
+        -0.07434634762192184,
+        -0.021221428742197852
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1104,
+      "n_groups": 612
+    },
+    "hotpotqa_R3_noent": {
+      "C3_prop": 114,
+      "C3_hits": 462,
+      "C4_prop": 91,
+      "C4_hits": 431,
+      "diff_prop": -23,
+      "diff_prop_ci95": [
+        -35.0,
+        -12.0
+      ],
+      "C3_share": 0.24675324675324675,
+      "C4_share": 0.2111368909512761,
+      "diff_share": -0.035616355801970645,
+      "diff_share_ci95": [
+        -0.05815162604887809,
+        -0.014324805323936655
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1104,
+      "n_groups": 612
+    },
+    "hotpotqa_R1_ent": {
+      "C3_prop": 73,
+      "C3_hits": 306,
+      "C4_prop": 54,
+      "C4_hits": 268,
+      "diff_prop": -19,
+      "diff_prop_ci95": [
+        -31.0,
+        -9.0
+      ],
+      "C3_share": 0.238562091503268,
+      "C4_share": 0.20149253731343283,
+      "diff_share": -0.03706955418983515,
+      "diff_share_ci95": [
+        -0.07111149952981827,
+        -0.00834669433959968
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1104,
+      "n_groups": 612
+    },
+    "hotpotqa_R2_ent": {
+      "C3_prop": 54,
+      "C3_hits": 306,
+      "C4_prop": 38,
+      "C4_hits": 267,
+      "diff_prop": -16,
+      "diff_prop_ci95": [
+        -27.0,
+        -7.0
+      ],
+      "C3_share": 0.17647058823529413,
+      "C4_share": 0.14232209737827714,
+      "diff_share": -0.03414849085701699,
+      "diff_share_ci95": [
+        -0.06667957942444575,
+        -0.00547828699832779
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1104,
+      "n_groups": 612
+    },
+    "hotpotqa_R3_ent": {
+      "C3_prop": 70,
+      "C3_hits": 306,
+      "C4_prop": 53,
+      "C4_hits": 286,
+      "diff_prop": -17,
+      "diff_prop_ci95": [
+        -28.0,
+        -7.0
+      ],
+      "C3_share": 0.22875816993464052,
+      "C4_share": 0.1853146853146853,
+      "diff_share": -0.0434434846199552,
+      "diff_share_ci95": [
+        -0.07486913154903173,
+        -0.01642378166033745
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1104,
+      "n_groups": 612
+    },
+    "musique_R1_noent": {
+      "C3_prop": 35,
+      "C3_hits": 471,
+      "C4_prop": 23,
+      "C4_hits": 448,
+      "diff_prop": -12,
+      "diff_prop_ci95": [
+        -22.0,
+        -4.0
+      ],
+      "C3_share": 0.07430997876857749,
+      "C4_share": 0.05133928571428571,
+      "diff_share": -0.02297069305429178,
+      "diff_share_ci95": [
+        -0.042782799457621645,
+        -0.007093056652339007
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1127,
+      "n_groups": 655
+    },
+    "musique_R2_noent": {
+      "C3_prop": 28,
+      "C3_hits": 471,
+      "C4_prop": 18,
+      "C4_hits": 458,
+      "diff_prop": -10,
+      "diff_prop_ci95": [
+        -18.025,
+        -3.0
+      ],
+      "C3_share": 0.059447983014861996,
+      "C4_share": 0.039301310043668124,
+      "diff_share": -0.020146672971193873,
+      "diff_share_ci95": [
+        -0.03758062330623306,
+        -0.005944484727285201
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1127,
+      "n_groups": 655
+    },
+    "musique_R3_noent": {
+      "C3_prop": 107,
+      "C3_hits": 471,
+      "C4_prop": 76,
+      "C4_hits": 426,
+      "diff_prop": -31,
+      "diff_prop_ci95": [
+        -46.0,
+        -18.0
+      ],
+      "C3_share": 0.22717622080679406,
+      "C4_share": 0.1784037558685446,
+      "diff_share": -0.048772464938249466,
+      "diff_share_ci95": [
+        -0.0767116378966372,
+        -0.024053588585001368
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1127,
+      "n_groups": 655
+    },
+    "musique_R1_ent": {
+      "C3_prop": 28,
+      "C3_hits": 314,
+      "C4_prop": 19,
+      "C4_hits": 298,
+      "diff_prop": -9,
+      "diff_prop_ci95": [
+        -17.0,
+        -3.0
+      ],
+      "C3_share": 0.08917197452229299,
+      "C4_share": 0.06375838926174497,
+      "diff_share": -0.025413585260548016,
+      "diff_share_ci95": [
+        -0.049624744076398025,
+        -0.0073753298025768365
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1127,
+      "n_groups": 655
+    },
+    "musique_R2_ent": {
+      "C3_prop": 25,
+      "C3_hits": 315,
+      "C4_prop": 14,
+      "C4_hits": 302,
+      "diff_prop": -11,
+      "diff_prop_ci95": [
+        -20.0,
+        -4.0
+      ],
+      "C3_share": 0.07936507936507936,
+      "C4_share": 0.046357615894039736,
+      "diff_share": -0.033007463471039625,
+      "diff_share_ci95": [
+        -0.060264534332367115,
+        -0.011319073981917333
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1127,
+      "n_groups": 655
+    },
+    "musique_R3_ent": {
+      "C3_prop": 80,
+      "C3_hits": 315,
+      "C4_prop": 59,
+      "C4_hits": 281,
+      "diff_prop": -21,
+      "diff_prop_ci95": [
+        -33.0,
+        -11.0
+      ],
+      "C3_share": 0.25396825396825395,
+      "C4_share": 0.2099644128113879,
+      "diff_share": -0.044003841156866064,
+      "diff_share_ci95": [
+        -0.07772271899007642,
+        -0.015946542840125737
+      ],
+      "share_ci_excludes_0": true,
+      "count_ci_excludes_0": true,
+      "n_items": 1127,
+      "n_groups": 655
+    }
+  }
+}

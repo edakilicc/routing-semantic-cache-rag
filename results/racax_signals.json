@@ -1,0 +1,99 @@
+{
+  "rule": "exact",
+  "train_auc_of_rules": {
+    "exact": {
+      "hotpotqa": 0.7713627395241391,
+      "musique": 0.8063801679991933
+    },
+    "f1_0.6": {
+      "hotpotqa": 0.7115644520328247,
+      "musique": 0.7899346299019412
+    },
+    "f1_0.8": {
+      "hotpotqa": 0.751106747685049,
+      "musique": 0.8074815790676401
+    }
+  },
+  "agreement": {
+    "hotpotqa": {
+      "S-M": {
+        "agree_rate": 0.6566666666666666,
+        "P_correct_agree": 0.7258883248730964,
+        "P_correct_disagree": 0.13592233009708737,
+        "n_agree": 197,
+        "n": 300
+      },
+      "L-M": {
+        "agree_rate": 0.7366666666666667,
+        "P_correct_agree": 0.6877828054298643,
+        "P_correct_disagree": 0.189873417721519,
+        "n_agree": 221,
+        "n": 300
+      }
+    },
+    "musique": {
+      "S-M": {
+        "agree_rate": 0.31666666666666665,
+        "P_correct_agree": 0.7052631578947368,
+        "P_correct_disagree": 0.08780487804878048,
+        "n_agree": 95,
+        "n": 300
+      },
+      "L-M": {
+        "agree_rate": 0.44666666666666666,
+        "P_correct_agree": 0.7089552238805971,
+        "P_correct_disagree": 0.0963855421686747,
+        "n_agree": 134,
+        "n": 300
+      }
+    }
+  },
+  "coef": {
+    "hotpotqa_s0": {
+      "p_hat": 0.068,
+      "n_searches": -0.239,
+      "n_rejected": -0.083,
+      "log1p_answer_words": 0.051,
+      "log1p_reasoning_tokens": -0.195,
+      "n_cited_paragraphs": 0.146,
+      "answer_in_seen_text": 0.869,
+      "yes_no": 0.874
+    },
+    "hotpotqa_s1": {
+      "p_hat": -0.024,
+      "n_searches": -0.129,
+      "n_rejected": -0.042,
+      "log1p_answer_words": -0.028,
+      "log1p_reasoning_tokens": -0.045,
+      "n_cited_paragraphs": 0.104,
+      "answer_in_seen_text": 0.599,
+      "yes_no": 0.714,
+      "agree": 0.793,
+      "answer_f1": 0.497,
+      "cited_jaccard": -0.072
+    },
+    "musique_s0": {
+      "p_hat": 0.103,
+      "n_searches": -0.319,
+      "n_rejected": -0.075,
+      "log1p_answer_words": 0.195,
+      "log1p_reasoning_tokens": -0.345,
+      "n_cited_paragraphs": 0.099,
+      "answer_in_seen_text": 0.973,
+      "yes_no": -0.251
+    },
+    "musique_s1": {
+      "p_hat": 0.048,
+      "n_searches": -0.172,
+      "n_rejected": -0.09,
+      "log1p_answer_words": 0.054,
+      "log1p_reasoning_tokens": -0.197,
+      "n_cited_paragraphs": 0.032,
+      "answer_in_seen_text": 0.7,
+      "yes_no": -0.247,
+      "agree": 0.72,
+      "answer_f1": 0.564,
+      "cited_jaccard": 0.054
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "ts": "2026-12-15T13:14:58.706+00:00",
+  "live_groq_prices_on_openrouter": {
+    "openai/gpt-oss-20b": {
+      "input": 0.16999999999999998,
+      "output": 0.36
+    },
+    "openai/gpt-oss-120b": {
+      "input": 0.33,
+      "output": 0.71
+    }
+  },
+  "connection": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "upstream": "Groq",
+      "model_returned": "openai/gpt-oss-20b",
+      "content": "ok",
+      "latency_ms": 1323.1,
+      "tokens": [
+        78,
+        20,
+        10
+      ],
+      "computed_usd_groq_prices": 2.046e-05,
+      "billed_usd": 2.046e-05
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "upstream": "Groq",
+      "model_returned": "openai/gpt-oss-120b",
+      "content": "ok",
+      "latency_ms": 350.6,
+      "tokens": [
+        78,
+        22,
+        12
+      ],
+      "computed_usd_groq_prices": 4.136e-05,
+      "billed_usd": 4.136e-05
+    }
+  ],
+  "error_behaviour": [
+    {
+      "qid": "5ae143ed55429920d5234360",
+      "model": "openai/gpt-oss-20b",
+      "answer": null,
+      "error": "llm_error: BadRequestError: Error code: 400 - Upstream error from Groq: Failed to parse tool call arguments as JSON",
+      "n_rejected": 0,
+      "rejected": []
+    },
+    {
+      "qid": "5ae143ed55429920d5234360",
+      "model": "openai/gpt-oss-120b",
+      "answer": null,
+      "error": "llm_error: BadRequestError: Error code: 400 - Upstream error from Groq: Tool call validation failed: tool call validation failed: attempted to call tool 'commentary' which was not in request.tools",
+      "n_rejected": 0,
+      "rejected": []
+    }
+  ],
+  "latency_ms": {
+    "groq": [],
+    "openrouter": []
+  },
+  "cost_pairs": [
+    [
+      2.046e-05,
+      2.046e-05
+    ],
+    [
+      4.136e-05,
+      4.136e-05
+    ],
+    [
+      9.401e-05,
+      9.401e-05
+    ],
+    [
+      0.00014099000000000002,
+      0.00014099
+    ],
+    [
+      0.00018519,
+      0.00018519
+    ],
+    [
+      0.00026908,
+      0.00026908
+    ]
+  ],
+  "cost_summary": {
+    "n_calls": 6,
+    "computed_total": 0.00075109,
+    "billed_total": 0.00075109,
+    "diff_pct": 0.0,
+    "per_call_diff_pct": [
+      0.0,
+      0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "openrouter_key_usage_before": 6.182e-05,
+  "openrouter_key_usage_after": 0.00035864,
+  "spent_tracked_usd": 0.00075109
+}

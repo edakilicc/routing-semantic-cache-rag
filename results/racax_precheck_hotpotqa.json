@@ -1,0 +1,64 @@
+{
+  "dataset": "hotpotqa",
+  "val_items": {
+    "original": 300,
+    "paraphrase": 298,
+    "edit": 67
+  },
+  "missing_M": 0,
+  "empty_answers": {
+    "S": 0,
+    "L": 0,
+    "M": 2
+  },
+  "invalid_latency": {
+    "S": 0,
+    "L": 0,
+    "M": 0
+  },
+  "train": {
+    "S": 5000,
+    "M": 5000,
+    "common": 5000
+  },
+  "rows": {
+    "B0": {
+      "EM": 0.5702,
+      "cost_pct": 100.0,
+      "propagated": 0,
+      "equals_stored": true
+    },
+    "B1": {
+      "EM": 0.5452,
+      "cost_pct": 67.2,
+      "propagated": 0,
+      "equals_stored": true
+    },
+    "B2": {
+      "EM": 0.5635,
+      "cost_pct": 65.5,
+      "propagated": 0,
+      "equals_stored": true
+    },
+    "B5": {
+      "EM": 0.5502,
+      "cost_pct": 44.9,
+      "propagated": 74,
+      "equals_stored": true
+    },
+    "B4": {
+      "EM": 0.5435,
+      "cost_pct": 47.5,
+      "propagated": 63,
+      "equals_stored": true
+    },
+    "B3": {
+      "EM": 0.5485,
+      "cost_pct": 56.7,
+      "propagated": 0,
+      "equals_stored": true
+    }
+  },
+  "verifier_missing": 0,
+  "all_rows_reproduced": true
+}

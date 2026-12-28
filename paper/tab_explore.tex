@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\caption{Exploratory, validation-only results of Section~\ref{sec:explore} (not evaluated on test). Cost in \% of C0 on the same stream; P95 in s.}
+\label{tab:explore}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setbox0=\hbox{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{HotpotQA} & \multicolumn{3}{c}{MuSiQue} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Configuration & EM & Cost & P95 & EM & Cost & P95 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Validation references}} \\
+\quad Strong only (C0) & 0.570 & 100\% & 4.2 & 0.359 & 100\% & 5.2 \\
+\quad Cache + verifier, no router & 0.564 & 65\% & 4.0 & 0.372 & 68\% & 5.2 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Post-answer admission (RACA-X)}} \\
+\quad Selected setting$^{a}$ & 0.575 & 65\% & 3.6 & 0.360 & 73\% & 5.2 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Three-way choice}} \\
+\quad Selected setting$^{b}$ & 0.554 & 58\% & 4.0 & 0.359 & 79\% & 5.3 \\
+\quad Oracle ceiling (not deployable)$^{c}$ & 0.635 & 41\% & 3.6 & 0.460 & 45\% & 4.3 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Qwen4-35B-A3B without a router}} \\
+\quad Original endpoint, reasoning low & 0.607 & 22\% & 15.4 & 0.457 & 39\% & 41.3 \\
+\quad Original endpoint + cache + verifier & 0.609 & 16\% & 12.3 & 0.437 & 26\% & 34.9 \\
+\quad Faster endpoint, reasoning off$^{d}$ & 0.600 & 48\% & 3.2 & 0.460 & 49\% & 4.1 \\
+\quad Faster endpoint + cache + verifier$^{d}$ & 0.599 & 32\% & 3.3 & 0.469 & 33\% & 4.1 \\
+\bottomrule
+\end{tabular}}\leavevmode\copy0
+\par\smallskip
+\begin{minipage}{\wd0}\footnotesize\raggedright
+The analyses were defined after the test results had been seen; their settings were chosen and evaluated on the same validation streams. Every row with a cache uses $\tau_c = 0.90$, the entity check off and the gpt-oss-20b verifier. A miss is answered by gpt-oss-120b in the reference row, by the model R1 chooses in RACA-X, by the three-way rule in the three-way rows, and by Qwen4-35B-A3B in the Qwen4 rows.\par
+$^{a}$Stores an answer after checking it against a second model's logged answer or a learned correctness score. The second model's cost is included, its time is not (it runs after the answer is returned).\par
+$^{b}$Chooses among the cache, gpt-oss-20b and gpt-oss-120b with three learned correctness estimates.\par
+$^{c}$Uses the gold answers to pick, for each item, the cheapest correct option; it shows the headroom, not a method.\par
+$^{d}$Different provider (list price \rv{xp.fast.priceratio}$\times$ the original endpoint) and reasoning disabled, chosen on part of the same validation questions; its model calls were made on 28 Dec 2026, those of the other rows on 16--17 Dec 2026.\par
+\end{minipage}
+\end{table*}

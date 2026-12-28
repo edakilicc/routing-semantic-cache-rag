@@ -1,0 +1,182 @@
+{
+  "label": "Exploratory, validation only (PLAN.md 6.7, pre-registered 667d7b4; not a main result)",
+  "split": "val",
+  "api_calls": 0,
+  "test_stream_loaded": false,
+  "thresholds": "config.yaml thresholds_p2 (LOCKED), C4_Rn tau_r / entity_check / tau_adm",
+  "grid": {
+    "tau_c": "locked C4_Rn tau_c and 0.90",
+    "routers": [
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "pairs": [
+      "20b",
+      "qwen4"
+    ],
+    "datasets": [
+      "hotpotqa",
+      "musique"
+    ],
+    "systems": [
+      "C1",
+      "C3_admit_all",
+      "C4_strong_only",
+      "C4_RACA",
+      "C4RU"
+    ]
+  },
+  "bootstrap": "paired cluster bootstrap over orig_id clusters, 2000 resamples, seed 42, 2.5/97.5 percentiles; prop_per_hit undefined in resamples with no hits (count given)",
+  "cost_pct_C0": "cost per query / C0 (strong only) cost per query on the same val stream, %",
+  "per_cell": {
+    "hotpotqa_20b_R1_0.99": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_20b_R1_0.9": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_20b_R2_0.99": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_20b_R2_0.9": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_20b_R3_0.99": {
+      "n_upgrades": 2,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 155
+    },
+    "hotpotqa_20b_R3_0.9": {
+      "n_upgrades": 26,
+      "n_upgrades_on_false_hit": 3,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 126
+    },
+    "hotpotqa_20b_grid_rows_matched": 9,
+    "hotpotqa_qwen4_R1_0.99": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_qwen4_R1_0.9": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_qwen4_R2_0.99": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_qwen4_R2_0.9": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "hotpotqa_qwen4_R3_0.98": {
+      "n_upgrades": 2,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 77
+    },
+    "hotpotqa_qwen4_R3_0.9": {
+      "n_upgrades": 13,
+      "n_upgrades_on_false_hit": 2,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 67
+    },
+    "hotpotqa_qwen4_grid_rows_matched": 9,
+    "musique_20b_R1_0.99": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "musique_20b_R1_0.9": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "musique_20b_R2_0.99": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "musique_20b_R2_0.9": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "musique_20b_R3_0.99": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "musique_20b_R3_0.9": {
+      "n_upgrades": 0,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 0
+    },
+    "musique_20b_grid_rows_matched": 9,
+    "musique_qwen4_R1_0.97": {
+      "n_upgrades": 9,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 60
+    },
+    "musique_qwen4_R1_0.9": {
+      "n_upgrades": 25,
+      "n_upgrades_on_false_hit": 5,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 44
+    },
+    "musique_qwen4_R2_0.93": {
+      "n_upgrades": 15,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 50
+    },
+    "musique_qwen4_R2_0.9": {
+      "n_upgrades": 18,
+      "n_upgrades_on_false_hit": 2,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 46
+    },
+    "musique_qwen4_R3_0.84": {
+      "n_upgrades": 7,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 35
+    },
+    "musique_qwen4_R3_0.9": {
+      "n_upgrades": 5,
+      "n_upgrades_on_false_hit": 0,
+      "n_upgrade_deleted": 0,
+      "n_small_admitted": 35
+    },
+    "musique_qwen4_grid_rows_matched": 9
+  }
+}

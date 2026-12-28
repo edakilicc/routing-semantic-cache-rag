@@ -1,0 +1,92 @@
+{
+ "method": "LLM-assisted, human-approved review (not independent of the LLM)",
+ "rules": "BELIRSIZ -> REJECT; FIX uses the corrected question; edit valid only if meaningful on its own and the old answer is wrong for it",
+ "review_files": {
+  "main": "C:\\Users\\edaki\\Desktop\\cmpe490-routing-cache\\data\\cache_eval_p2\\review_p2.xlsx",
+  "extra": "C:\\Users\\edaki\\Desktop\\cmpe490-routing-cache\\data\\cache_eval_p2\\review_p2_extra_done.xlsx"
+ },
+ "final_labels": {
+  "hotpotqa_p2/edit/FIX": 1,
+  "hotpotqa_p2/edit/OK": 178,
+  "hotpotqa_p2/edit/REJECT": 458,
+  "hotpotqa_p2/paraphrase/FIX": 3,
+  "hotpotqa_p2/paraphrase/OK": 787,
+  "hotpotqa_p2/paraphrase/REJECT": 10,
+  "musique_p2/edit/FIX": 1,
+  "musique_p2/edit/OK": 253,
+  "musique_p2/edit/REJECT": 293,
+  "musique_p2/paraphrase/FIX": 4,
+  "musique_p2/paraphrase/OK": 759,
+  "musique_p2/paraphrase/REJECT": 37
+ },
+ "edits_kept_by_kind_split": {
+  "hotpotqa_p2/entity/test": 48,
+  "hotpotqa_p2/entity/val": 27,
+  "hotpotqa_p2/number_date/test": 8,
+  "hotpotqa_p2/number_date/val": 6,
+  "hotpotqa_p2/ordinal/test": 30,
+  "hotpotqa_p2/ordinal/val": 15,
+  "hotpotqa_p2/relation/test": 26,
+  "hotpotqa_p2/relation/val": 19,
+  "musique_p2/entity/test": 71,
+  "musique_p2/entity/val": 41,
+  "musique_p2/number_date/test": 17,
+  "musique_p2/number_date/val": 5,
+  "musique_p2/ordinal/test": 22,
+  "musique_p2/ordinal/val": 22,
+  "musique_p2/relation/test": 45,
+  "musique_p2/relation/val": 31
+ },
+ "agreement_reviewed_prelabelled": {
+  "n": 993,
+  "pct_agree": 0.6102719033232629,
+  "pct_ci95": [
+   0.581067472306143,
+   0.6414904330312186
+  ],
+  "kappa": 0.23836260972453174,
+  "kappa_ci95": [
+   0.18939763722192243,
+   0.2865839137986297
+  ],
+  "confusion_llm_x_final": {
+   "FIX->FIX": 1,
+   "FIX->OK": 1,
+   "FIX->REJECT": 3,
+   "OK->FIX": 4,
+   "OK->OK": 437,
+   "OK->REJECT": 329,
+   "REJECT->FIX": 3,
+   "REJECT->OK": 45,
+   "REJECT->REJECT": 168,
+   "YOK->OK": 2
+  }
+ },
+ "random_ok_outcome": {
+  "OK": 136,
+  "REJECT": 15,
+  "FIX": 3
+ },
+ "files": {
+  "hotpotqa_p2": {
+   "n": 969,
+   "sha256": "8505dfe4e9dbc99af56ebcba03e8b3ba7dc15908eb6549902fa0df8e8786c326",
+   "by_type_split": {
+    "near_miss_edit/test": 112,
+    "near_miss_edit/val": 67,
+    "paraphrase/test": 492,
+    "paraphrase/val": 298
+   }
+  },
+  "musique_p2": {
+   "n": 1017,
+   "sha256": "fd94d1ec5bfaf9703d816a5b16af45b338f5f93837296ea697e0c1319dc831cd",
+   "by_type_split": {
+    "near_miss_edit/test": 155,
+    "near_miss_edit/val": 99,
+    "paraphrase/test": 472,
+    "paraphrase/val": 291
+   }
+  }
+ }
+}

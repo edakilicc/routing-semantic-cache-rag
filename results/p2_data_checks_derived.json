@@ -1,0 +1,56 @@
+{
+ "hotpotqa": {
+  "dataset": "hotpotqa_p2",
+  "n_questions": 800,
+  "splits": {
+   "val": 300,
+   "test": 500
+  },
+  "qid_overlap_phase1": 0,
+  "same_text_as_phase1": [],
+  "same_text_val_test": [],
+  "max_cos_to_phase1": 0.7437745332717896,
+  "pairs_cos_ge_0.95_phase1": [],
+  "max_cos_val_test": 0.7010863423347473,
+  "pairs_cos_ge_0.95_val_test": [],
+  "missing_gold_support_docs": 0,
+  "corpus_paragraphs": 7868,
+  "paragraphs_shared_with_phase1_corpus": 113,
+  "derived_items": 969,
+  "derived_orig_not_in_sample": 0,
+  "derived_split_mismatch": 0,
+  "derived_val_vs_test_questions_max_cos": 0.7123426198959351,
+  "derived_val_vs_test_pairs_ge_0.95": [],
+  "derived_test_vs_val_questions_max_cos": 0.6767294406890869,
+  "derived_test_vs_val_pairs_ge_0.95": [],
+  "derived_vs_phase1_max_cos": 0.772773027420044,
+  "derived_vs_phase1_pairs_ge_0.95": []
+ },
+ "musique": {
+  "dataset": "musique_p2",
+  "n_questions": 800,
+  "splits": {
+   "val": 300,
+   "test": 500
+  },
+  "qid_overlap_phase1": 0,
+  "same_text_as_phase1": [],
+  "same_text_val_test": [],
+  "max_cos_to_phase1": 0.9486116170883179,
+  "pairs_cos_ge_0.95_phase1": [],
+  "max_cos_val_test": 0.9465023279190063,
+  "pairs_cos_ge_0.95_val_test": [],
+  "missing_gold_support_docs": 0,
+  "corpus_paragraphs": 9833,
+  "paragraphs_shared_with_phase1_corpus": 2002,
+  "derived_items": 1017,
+  "derived_orig_not_in_sample": 0,
+  "derived_split_mismatch": 0,
+  "derived_val_vs_test_questions_max_cos": 0.9332250356674194,
+  "derived_val_vs_test_pairs_ge_0.95": [],
+  "derived_test_vs_val_questions_max_cos": 0.9410699605941772,
+  "derived_test_vs_val_pairs_ge_0.95": [],
+  "derived_vs_phase1_max_cos": 0.9423514604568481,
+  "derived_vs_phase1_pairs_ge_0.95": []
+ }
+}

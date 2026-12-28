@@ -1,0 +1,79 @@
+{
+  "ts": "2026-12-15T13:19:13.156+00:00",
+  "steps": [
+    "cost",
+    "latency"
+  ],
+  "live_groq_prices_on_openrouter": {
+    "openai/gpt-oss-20b": {
+      "input": 0.16999999999999998,
+      "output": 0.36
+    },
+    "openai/gpt-oss-120b": {
+      "input": 0.33,
+      "output": 0.71
+    }
+  },
+  "connection": [],
+  "error_behaviour": [],
+  "latency_ms": {
+    "groq": [
+      457.8,
+      205.0,
+      200.5,
+      195.3,
+      593.7
+    ],
+    "openrouter": [
+      370.7,
+      399.0,
+      418.9,
+      305.2,
+      267.0
+    ]
+  },
+  "latency_summary": {
+    "groq_mean": 330.46000000000004,
+    "openrouter_mean": 352.15999999999997,
+    "groq_median": 205.0,
+    "openrouter_median": 370.7
+  },
+  "cost_pairs": [
+    [
+      4.136e-05,
+      4.136e-05
+    ],
+    [
+      4.136e-05,
+      4.136e-05
+    ],
+    [
+      4.136e-05,
+      4.136e-05
+    ],
+    [
+      4.136e-05,
+      4.136e-05
+    ],
+    [
+      4.136e-05,
+      4.136e-05
+    ]
+  ],
+  "cost_summary": {
+    "n_calls": 5,
+    "computed_total": 0.00020679999999999999,
+    "billed_total": 0.00020679999999999999,
+    "diff_pct": 0.0,
+    "per_call_diff_pct": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "openrouter_key_usage_before": 0.00104791,
+  "openrouter_key_usage_after": 0.00104791,
+  "spent_tracked_usd": 0.00049632
+}

@@ -1,0 +1,9 @@
+{
+  "dataset": "hotpotqa",
+  "pair": "20b",
+  "label": "POST-HOC",
+  "parts": [
+    "c",
+    "d"
+  ]
+}

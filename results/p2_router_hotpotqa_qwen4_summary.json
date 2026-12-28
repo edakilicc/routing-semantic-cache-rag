@@ -1,0 +1,226 @@
+{
+ "dataset": "hotpotqa",
+ "pair": "qwen4",
+ "small_model": "qwen/qwen4-35b-a3b",
+ "label": "Qwen4 EM == 1",
+ "llm_error_jobs_train_label0": 2,
+ "llm_error_jobs_val": 0,
+ "test_split_read": false,
+ "decision": "PLAN.md 6.2 A2/A3 (17.12.2026) + second-pair details (18.12.2026)",
+ "n_train": 5000,
+ "train_pos_rate": 0.6308,
+ "n_val": 300,
+ "val_pos_rate": 0.6033333333333334,
+ "latency": "re-measured retrieval (logged = sensitivity)",
+ "curve": [
+  {
+   "size": 120,
+   "val_auc_mean": 0.5263939830075677,
+   "val_auc_sd": 0.04956190790358353,
+   "C1_EM_mean": 0.6033333333333334,
+   "C1_cost_mean": 0.059329283999999996,
+   "C1_share_small_mean": 1.0
+  },
+  {
+   "size": 500,
+   "val_auc_mean": 0.5338316542086448,
+   "val_auc_sd": 0.05604582148449887,
+   "C1_EM_mean": 0.6033333333333334,
+   "C1_cost_mean": 0.059329283999999996,
+   "C1_share_small_mean": 1.0
+  },
+  {
+   "size": 1000,
+   "val_auc_mean": 0.552839036166953,
+   "val_auc_sd": 0.04917730862879392,
+   "C1_EM_mean": 0.6033333333333334,
+   "C1_cost_mean": 0.059329283999999996,
+   "C1_share_small_mean": 1.0
+  },
+  {
+   "size": 2000,
+   "val_auc_mean": 0.5886252843678909,
+   "val_auc_sd": 0.016029583799908906,
+   "C1_EM_mean": 0.6033333333333334,
+   "C1_cost_mean": 0.059329283999999996,
+   "C1_share_small_mean": 1.0
+  },
+  {
+   "size": 5000,
+   "val_auc_mean": 0.6001207112679326,
+   "val_auc_sd": NaN,
+   "C1_EM_mean": 0.6033333333333334,
+   "C1_cost_mean": 0.059329283999999996,
+   "C1_share_small_mean": 1.0
+  }
+ ],
+ "extension_rule": {
+  "auc5000_minus_mean_auc2000": 0.011495426900041794,
+  "not_applicable": "second pair"
+ },
+ "routers": {
+  "R1": {
+   "val_AUC_CI": [
+    0.6001207112679326,
+    0.5338420506227536,
+    0.6609730164617403
+   ],
+   "tau_r": 0.5426992009677973,
+   "C1": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622413,
+    "cost_usd": 0.059329283999999996,
+    "mean_latency_s": 5.242232666666666,
+    "p95_latency_s": 12.055330000000003
+   },
+   "C1_logged_latency": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622413,
+    "cost_usd": 0.059329283999999996,
+    "mean_latency_s": 5.261503333333334,
+    "p95_latency_s": 12.094185000000003
+   },
+   "random_same_share": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622415,
+    "cost_usd": 0.05932928400000002,
+    "mean_latency_s": 5.242232666666667,
+    "p95_latency_s": 12.05533
+   },
+   "overhead_ms_mean": 89.2677080037538,
+   "information": "question text features + one hybrid search score stats (no LLM)"
+  },
+  "R2": {
+   "val_AUC_CI": [
+    0.5606574121361252,
+    0.49631600814806925,
+    0.6234841628959276
+   ],
+   "tau_r": 0.30867681782495116,
+   "C1": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622413,
+    "cost_usd": 0.059329283999999996,
+    "mean_latency_s": 5.242232666666666,
+    "p95_latency_s": 12.055330000000003
+   },
+   "C1_logged_latency": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622413,
+    "cost_usd": 0.059329283999999996,
+    "mean_latency_s": 5.261503333333334,
+    "p95_latency_s": 12.094185000000003
+   },
+   "random_same_share": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622415,
+    "cost_usd": 0.05932928400000002,
+    "mean_latency_s": 5.242232666666667,
+    "p95_latency_s": 12.05533
+   },
+   "prefix_cost_usd_mean": 4.66054e-05,
+   "prefix_latency_s_mean": 1.6340357,
+   "overhead_ms_mean": 64.54500200226903,
+   "information": "qwen4 first-search prefix: query, top-3 passage content, ranking uncertainty, reasoning length"
+  },
+  "R3": {
+   "val_AUC_CI": [
+    0.5822693718371326,
+    0.5153675055706928,
+    0.643149069462167
+   ],
+   "tau_r": 0.44,
+   "C1": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622413,
+    "cost_usd": 0.059329283999999996,
+    "mean_latency_s": 5.242232666666666,
+    "p95_latency_s": 12.055330000000003
+   },
+   "C1_logged_latency": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622413,
+    "cost_usd": 0.059329283999999996,
+    "mean_latency_s": 5.261503333333334,
+    "p95_latency_s": 12.094185000000003
+   },
+   "random_same_share": {
+    "share_small": 1.0,
+    "EM": 0.6033333333333334,
+    "F1": 0.7709622414622415,
+    "cost_usd": 0.05932928400000002,
+    "mean_latency_s": 5.242232666666667,
+    "p95_latency_s": 12.05533
+   },
+   "k": 100,
+   "k_cv": [
+    {
+     "k": 5,
+     "cv_auc_mean": 0.5716671936021014,
+     "cv_auc_sd": 0.01411936922783821
+    },
+    {
+     "k": 10,
+     "cv_auc_mean": 0.5864493730990581,
+     "cv_auc_sd": 0.007162382494615355
+    },
+    {
+     "k": 20,
+     "cv_auc_mean": 0.5938504461987513,
+     "cv_auc_sd": 0.00754427452027772
+    },
+    {
+     "k": 50,
+     "cv_auc_mean": 0.5972933807427643,
+     "cv_auc_sd": 0.012104556076997838
+    },
+    {
+     "k": 100,
+     "cv_auc_mean": 0.601601580348633,
+     "cv_auc_sd": 0.018938641911567987
+    },
+    {
+     "k": 200,
+     "cv_auc_mean": 0.5929052184317924,
+     "cv_auc_sd": 0.019622918542402532
+    }
+   ],
+   "overhead_ms_mean": 22.912629992933944,
+   "information": "MiniLM question embedding, kNN over 5,000 train labels"
+  }
+ },
+ "references_val": {
+  "strong_only_C0": {
+   "share_small": 0.0,
+   "EM": 0.5566666666666666,
+   "F1": 0.7115437710437711,
+   "cost_usd": 0.27640604999999996,
+   "mean_latency_s": 2.2506556666666664,
+   "p95_latency_s": 4.242510000000002
+  },
+  "small_only": {
+   "share_small": 1.0,
+   "EM": 0.6033333333333334,
+   "F1": 0.7709622414622413,
+   "cost_usd": 0.059329283999999996,
+   "mean_latency_s": 5.242232666666666,
+   "p95_latency_s": 12.055330000000003
+  },
+  "oracle": {
+   "share_small": 0.6033333333333334,
+   "EM": 0.6533333333333333,
+   "F1": 0.7850517075517075,
+   "cost_usd": 0.141645936,
+   "mean_latency_s": 3.847784333333334,
+   "p95_latency_s": 8.045480000000001
+  }
+ }
+}

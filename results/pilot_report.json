@@ -1,0 +1,198 @@
+{
+  "pilot_log": "logs/pilot_v2.jsonl",
+  "formats": [
+    "json_text"
+  ],
+  "modes": [
+    "hybrid"
+  ],
+  "quality": {
+    "gpt-oss-120b": {
+      "n": 60,
+      "EM": [
+        0.6,
+        0.4666666666666667,
+        0.7166666666666667
+      ],
+      "F1": [
+        0.7633465608465608,
+        0.6737321428571428,
+        0.8460317460317458
+      ],
+      "sp_recall": [
+        0.8083333333333333,
+        0.75,
+        0.8666666666666667
+      ]
+    },
+    "gpt-oss-20b": {
+      "n": 60,
+      "EM": [
+        0.4666666666666667,
+        0.35,
+        0.6
+      ],
+      "F1": [
+        0.6595238095238095,
+        0.5566190476190475,
+        0.7560218253968252
+      ],
+      "sp_recall": [
+        0.6833333333333333,
+        0.6083333333333333,
+        0.7583333333333333
+      ]
+    }
+  },
+  "strong_minus_small": {
+    "em": {
+      "n_pairs": 60,
+      "mean_CI": [
+        0.13333333333333333,
+        0.03333333333333333,
+        0.25
+      ],
+      "a_better": 10,
+      "b_better": 2,
+      "tie": 48
+    },
+    "f1": {
+      "n_pairs": 60,
+      "mean_CI": [
+        0.10382275132275133,
+        0.0034037698412698325,
+        0.2041269841269841
+      ],
+      "a_better": 15,
+      "b_better": 5,
+      "tie": 40
+    },
+    "sp_recall": {
+      "n_pairs": 60,
+      "mean_CI": [
+        0.125,
+        0.041666666666666664,
+        0.20833333333333334
+      ],
+      "a_better": 17,
+      "b_better": 5,
+      "tie": 38
+    }
+  },
+  "by_qtype": [
+    {
+      "model": "gpt-oss-120b",
+      "qtype": "bridge",
+      "n": 50,
+      "EM": 0.52,
+      "EM_lo": 0.38,
+      "EM_hi": 0.66,
+      "F1": 0.716015873015873,
+      "F1_lo": 0.6128404761904761,
+      "F1_hi": 0.8139051587301588
+    },
+    {
+      "model": "gpt-oss-120b",
+      "qtype": "comparison",
+      "n": 10,
+      "EM": 1.0,
+      "EM_lo": 1.0,
+      "EM_hi": 1.0,
+      "F1": 1.0,
+      "F1_lo": 1.0,
+      "F1_hi": 1.0
+    },
+    {
+      "model": "gpt-oss-20b",
+      "qtype": "bridge",
+      "n": 50,
+      "EM": 0.38,
+      "EM_lo": 0.24,
+      "EM_hi": 0.52,
+      "F1": 0.5947619047619048,
+      "F1_lo": 0.48685476190476185,
+      "F1_hi": 0.696013492063492
+    },
+    {
+      "model": "gpt-oss-20b",
+      "qtype": "comparison",
+      "n": 10,
+      "EM": 0.9,
+      "EM_lo": 0.7,
+      "EM_hi": 1.0,
+      "F1": 0.9833333333333334,
+      "F1_lo": 0.95,
+      "F1_hi": 1.0
+    }
+  ],
+  "rejections": {
+    "gpt-oss-120b": {
+      "n_questions": 60,
+      "llm_calls": 168,
+      "rejected_calls": 0,
+      "rejected_per_call": 0.0,
+      "q_with_rejection": 0,
+      "error_types": {},
+      "next_accepted_step_after_rejection": {},
+      "with_rejection": null,
+      "without_rejection": {
+        "n": 60,
+        "EM": 0.6,
+        "F1": 0.7633465608465608,
+        "mean_searches": 1.8,
+        "mean_llm_calls": 2.8,
+        "no_answer": 0,
+        "other_model_F1_same_q": 0.6595238095238095
+      },
+      "by_n_rejections": {
+        "0": {
+          "n": 60,
+          "F1": 0.7633465608465608,
+          "no_answer": 0
+        }
+      },
+      "estimated_input_token_share": 0.0
+    },
+    "gpt-oss-20b": {
+      "n_questions": 60,
+      "llm_calls": 159,
+      "rejected_calls": 0,
+      "rejected_per_call": 0.0,
+      "q_with_rejection": 0,
+      "error_types": {},
+      "next_accepted_step_after_rejection": {},
+      "with_rejection": null,
+      "without_rejection": {
+        "n": 60,
+        "EM": 0.4666666666666667,
+        "F1": 0.6595238095238095,
+        "mean_searches": 1.7,
+        "mean_llm_calls": 2.65,
+        "no_answer": 3,
+        "other_model_F1_same_q": 0.7633465608465608
+      },
+      "by_n_rejections": {
+        "0": {
+          "n": 60,
+          "F1": 0.6595238095238095,
+          "no_answer": 3
+        }
+      },
+      "estimated_input_token_share": 0.0
+    }
+  },
+  "cost": {
+    "gpt-oss-120b": {
+      "mean_cost_per_q_usd": 0.0008290225000000001,
+      "projected_300q_usd": 0.24870675000000003,
+      "mean_latency_s": 1.8309066666666665
+    },
+    "gpt-oss-20b": {
+      "mean_cost_per_q_usd": 0.00042247583333333334,
+      "projected_300q_usd": 0.12674275000000002,
+      "mean_latency_s": 1.81755
+    },
+    "projected_300q_both_models_usd": 0.37544950000000005
+  },
+  "strong_minus_small_note": "a=gpt-oss-120b, b=gpt-oss-20b"
+}
